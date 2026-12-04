@@ -12,7 +12,8 @@
   const sizes = ["S", "M", "L", "XL"];
   const bag = [];
   const demoUnitPrice = 28;
-  const formatDemoTotal = (quantity) => `${(quantity * demoUnitPrice).toFixed(2)}`;
+  const formatDemoTotal = (quantity) =>
+    `${(quantity * demoUnitPrice).toFixed(2)}`;
   // Only fictional order details are stored in this visitor's browser.
   const orderStorageKey = "above-the-mean-demo-order-v1";
   const readSavedOrder = () => {
