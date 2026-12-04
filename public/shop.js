@@ -11,6 +11,8 @@
   const clearBag = document.querySelector("#clear-bag");
   const sizes = ["S", "M", "L", "XL"];
   const bag = [];
+  const demoUnitPrice = 28;
+  const formatDemoTotal = (quantity) => `${(quantity * demoUnitPrice).toFixed(2)}`;
   // Only fictional order details are stored in this visitor's browser.
   const orderStorageKey = "above-the-mean-demo-order-v1";
   const readSavedOrder = () => {
@@ -95,7 +97,7 @@
   bagItems.parentElement.append(checkout);
   const restoredOrder = readSavedOrder();
   if (restoredOrder) {
-    checkoutStatus.textContent = `Saved browser demo order ${restoredOrder.id}: size ${restoredOrder.size}, quantity ${restoredOrder.quantity}, status SIMULATED. Restored after reload; no payment or shipment.`;
+    checkoutStatus.textContent = `Saved browser demo order ${restoredOrder.id}: size ${restoredOrder.size}, quantity ${restoredOrder.quantity}, fictional total ${formatDemoTotal(restoredOrder.quantity)} USD, status SIMULATED. Restored after reload; no payment or shipment.`;
   }
   checkoutButton.addEventListener("click", async () => {
     if (!bag.length) {
@@ -141,8 +143,8 @@
       }
       const browserSaved = saveBrowserOrder(order);
       checkoutStatus.textContent = browserSaved
-        ? `Demo order ${order.id} saved in this browser. Size ${order.size}, quantity ${order.quantity}. Reload this page to retrieve the same confirmation. No payment or shipment.`
-        : `Demo order ${order.id} created but this browser blocked local storage. Reload cannot retrieve it. No payment or shipment.`;
+        ? `Demo order ${order.id} saved in this browser. Size ${order.size}, quantity ${order.quantity}, fictional total ${formatDemoTotal(order.quantity)} USD. Reload this page to retrieve the same confirmation and total. No payment or shipment.`
+        : `Demo order ${order.id} created with fictional total ${formatDemoTotal(order.quantity)} USD, but this browser blocked local storage. Reload cannot retrieve it. No payment or shipment.`;
       if (!isPages) {
         const confirmation = document.createElement("a");
         confirmation.href = `/api/demo-orders/${encodeURIComponent(order.id)}`;
