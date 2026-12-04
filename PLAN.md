@@ -1,6 +1,6 @@
 # Plan — ABOVE THE MEAN T-shirt
 
-**IS117-005 Review 2 · November 14, 2026 · Due November 16, 11:30 a.m. ET**
+**IS117-005 Review 2 · Original planning work November 14, 2026 · Revised Canvas deadline November 30, 2026, 11:30 a.m. ET**
 
 **Status (Nov 16):** Plan and SQLite implementation merged into main via PR #8. The student reported “code works” on Nov 14, but did not supply a test log or confirm save → restart → reopen. Therefore, runtime persistence verification remains unconfirmed. On Nov 16, Shakti2008 reviewed issue #7. Decision: accept the inconsistent-checkout-copy finding and update `public/index.html` (commit `6c998f02ce46b6d3dc2ba6782748ef83b2e1003f`). The requested restart-persistence evidence and reviewer retry remain pending. GitHub Pages does not host the SQLite backend.
 
@@ -91,3 +91,55 @@ One important concept in React is state, which allows a website to keep track of
 ### Manual website verification — November 23, 2026
 
 The project owner reported testing the website and confirmed that the demo checkout and reload behavior work. This is a user-reported manual check, not an independently reproduced automated browser test. The confirmation ID and screenshot were not provided, so those details are not claimed. Final peer confirmation remains pending.
+
+
+## December 4, 2026 — Updated November 30 Plan checkpoint
+
+**Scope:** This checkpoint plans the shopping experience. Existing completed work, student-reported checks and peer-review history are preserved above. No new independent browser or server test is claimed in this update.
+
+### One shopper, two journeys, and tools
+
+**Shopper hypothesis:** A student or everyday streetwear buyer who wants one understated white tee and needs clear sizes, demo price and a transparent checkout explanation. This remains a hypothesis, not user interview evidence.
+
+- **A — Basics-first:** land on the actual white-tee information and reference photo; see fictional $28 USD demo price; select S/M/L/XL; add to the demo bag; place a simulated no-charge order; reload to find the same confirmation. This is the selected shopper path.
+- **B — Identity-first:** begin with the ABOVE THE MEAN wordmark, bold Everyman identity, styling story and hero image; scroll or follow a direct link to the *same* white tee, size selection, demo bag, and simulated checkout. This is an alternative planned layout, not a claim that two independently deployed shopping layouts currently exist.
+
+**Decision:** A keeps the shopping actions easy to find, while using B's expressive typography, blue/neutral identity and wordmark. This fits the brand's promise of everyday streetwear with a step-up point of view, without a hard sell. The existing research contrasts Uniqlo's straightforward utility with Stüssy's identity cues and Essentials-style minimalism; these are research observations, not product endorsements.
+
+**Tools chosen:** GitHub Pages hosts the static public demonstration. HTML/CSS present the product and visual brand; plain JavaScript manages size, bag, demo order and on-page messages; browser `localStorage` restores the most recent simulated confirmation after reload. The repository also includes a separate Node/SQLite local server demonstration. SQLite is **not** available as a GitHub Pages backend, so the public Pages acceptance check must use localStorage. React is not required: using state as a concept does not mean the site uses React.
+
+### Five user stories and precise Pages checks
+
+| Story | Shopper reason | Observable check on the published static site |
+| --- | --- | --- |
+| US1 — Identify the tee | As an everyday shopper, I want a clear picture, size choices and demo price so I can decide whether to try it. | At desktop 1440×900 and phone 375×812, locate the white tee, fictional $28 price and product controls without overlap or horizontal scrolling. |
+| US2 — Choose size and bag | As a shopper, I want to pick a size and add it to my demo bag so I can review it before checkout. | Click size M, add twice, confirm bag shows M and quantity 2. Try adding without size after fresh load and verify a visible error. |
+| US3 — Understand honesty | As a cautious visitor, I want to know the order is fictional so I do not mistake the demo for a real transaction. | Confirm price is labeled fictional and checkout says no charge/shipment; confirm no personal or payment fields are requested. |
+| US4 — Demo confirmation | As a demo shopper, I want a confirmation reference and total so I can understand my simulated order. | Plan to display a unique fictional reference, size, quantity, status and total at $28 per shirt (M×2 = $56), all marked simulated. **Gap identified:** current `public/shop.js` displays the reference, size, quantity and status, but not a dollar total; the total display must be implemented before marking this story passed. |
+| US5 — Reload same order | As a returning demo visitor, I want the same reference and total after reloading so I can verify the browser saved it. | On Pages create M×2 at fictional $28 each; record reference and $56 total; reload the same site in the same browser and compare both. Current code persists reference, size and quantity in `above-the-mean-demo-order-v1`; total can be derived from stored quantity and current demo price, but total **is not currently displayed**. Run and document this check after adding the total display. |
+
+**Important implementation note:** `localStorage` keeps the most recent fictional demo order on that device/browser, not a server account. It may be unavailable in private mode or cleared by the visitor. It must never hold real card numbers, names, addresses, emails, or shipping details. If storage is blocked, show a clear nonpersistent message. The demo bag is transient; the latest confirmation is what survives reload.
+
+### Honest persuasion, explained and checked
+
+1. **Reciprocity:** Give three free white-tee styling ideas, without requesting an email, signup or purchase. In `public/index.html`, this is the expandable "Three free ways to style a white tee" section. Check the ideas open by keyboard and without submitting any information.
+2. **Unity:** Use inclusive wording, "Everyday style has room for every point of view," rather than fake reviews or claims of a large existing community. Check the text is visible and makes no invented popularity claim.
+
+### Accessibility, privacy, measurement, and AI decision log
+
+- **Keyboard plan:** Tab from the skip link through navigation, size radios, add-to-bag, checkout and clear bag. Use arrow keys within radio options; Enter/Space activates appropriate controls. Verify visible focus and clear validation messages.
+- **Phone plan:** In browser developer tools emulate 375×812, read all labels, use the size selector, open the styling tips and complete a demo order. Check for horizontal overflow, clipped controls and impossible tap targets.
+- **Privacy:** Store only fictional ID, S/M/L/XL size, quantity, SIMULATED status, and timestamp. Do not collect actual shipping or payment data. Explain browser storage limitations openly.
+- **Measurement:** Time how many seconds an uncoached visitor takes from page opening to selecting a size and finding the demo checkout; use a stopwatch or a simple recorded table. Compare A and B on the same tasks and record errors, not just speed. This is a measurement plan, not gathered user-study data.
+- **AI-assisted decision review:** (1) Keep basics-first navigation because it exposes the actual shopping controls. (2) Reuse plain JS plus localStorage on Pages because a static host cannot run SQLite; preserve SQLite for local evidence only. (3) Add a visible fictional demo total and preserve it across reload for the revised checkpoint. These are AI-proposed and source-checked decisions for the student to read, revise and explain before claiming personal approval.
+- **React connection:** State represents information that changes as a visitor selects size or updates the bag. This site uses plain JS instead of React, and `localStorage` persists the simulated confirmation. Student's documentary explanation already appears above.
+
+### Peer feedback, action, and remaining verification
+
+[Shakti's initial issue #7 review](https://github.com/davidjimen2008-spec/is117-brand-studio/issues/7#issuecomment-6922134700) explains US5, requests a real SQLite restart result, and flags misleading checkout copy. The response accepted the wording concern, corrected the bag and footer in [commit 6c998f0](https://github.com/davidjimen2008-spec/is117-brand-studio/commit/6c998f02ce46b6d3dc2ba6782748ef83b2e1003f), and requested a retry. Shakti subsequently verified the wording fix in those locations and recommended changing "No order" to "No real order"; the latest storefront source now uses "No real order." His source-level retry is not proof of an executed SQLite or Pages browser test.
+
+**Student-reported result (November 23):** Demo checkout and reload worked. The student did not supply a reference/total pair or screenshot, so full US4/US5 total checks are not yet verified. **Pending:** implement and test the total display; document phone/keyboard results if tested; obtain classmate's explanation and test suggestion for the new Pages US5 total criterion, reply with implement/investigate/defer/decline decision, and ask for independent retry. Keep [issue #7](https://github.com/davidjimen2008-spec/is117-brand-studio/issues/7) open until those steps are recorded. If a reviewer is unavailable, notify Professor Williams.
+
+### Submission
+
+Submit one direct link to this [Plan](https://github.com/davidjimen2008-spec/is117-brand-studio/blob/main/PLAN.md) in the Canvas text entry. The plan links the original research, storefront/code, reviewer issue and evidence. GitHub Pages storefront URL should be checked by the student in a browser before relying on it as a live demonstration. The November 30 deadline has already passed; do not imply an on-time submission or that Canvas was submitted automatically.
