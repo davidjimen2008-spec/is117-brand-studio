@@ -200,8 +200,10 @@ p + p {
   min-height: 106px;
   display: flex;
   align-items: center;
-  gap: 3rem;
-  border-bottom: 1px solid var(--color-line);
+  gap: clamp(1rem, 2vw, 2rem);
+  flex-wrap: wrap;
+  padding-block: 1rem;
+  border-bottom: 2px solid #204ac8;
 }
 
 .brand-link {
@@ -1444,12 +1446,6 @@ legend {
 }
 
 /* Shared ATM navigation: compact visual destinations. */
-.site-header {
-  gap: clamp(1rem, 2vw, 2rem);
-  flex-wrap: wrap;
-  padding-block: 1rem;
-  border-bottom: 2px solid #204ac8;
-}
 
 .site-header .main-nav {
   flex: 1 1 auto;
