@@ -1,47 +1,161 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review 3 · Build A/B · ABOVE THE MEAN</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="ab.css"></head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header wrap"><a class="brand-link" href="index.html"><img class="wordmark" src="assets/wordmark.svg" alt="ABOVE THE MEAN" width="175" height="26"></a><nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="store-a.html">Store A</a><a class="nav-link" href="store-b.html">Store B</a><a class="nav-link" href="index.html">Original shop</a></nav></header>
-<main id="main" class="wrap ab-report-style-0">
-<p class="eyebrow">IS117-005 · December 5, 2026 · Review 3</p>
-<h1 class="ab-report-style-1">Build A/B.<br>Same shirt. Two paths.</h1>
-<p class="product-intro">Compare two shopping paths for the same fictional $28 white T-shirt. Both use shared styling, product content and order data, and both support simulated checkout with browser order history.</p>
-<div class="ab-version-bar"><a href="store-a.html">OPEN STORE A — BASICS FIRST</a><a href="store-b.html">OPEN STORE B — IDENTITY FIRST</a></div>
-<section class="ab-report-style-8">
-<h2>The two approaches</h2>
-<h3 class="ab-report-style-4">Store A — Basics first</h3>
-<p>The product image, price, size options, quantity and add-to-bag action appear first. This is the preferred direction in the Review 2 plan because shoppers can act quickly without navigating an editorial introduction.</p>
-<h3 class="ab-report-style-4">Store B — Identity first</h3>
-<p>A prominent blue editorial brand introduction appears before the same product and checkout. It emphasizes voice and identity but requires a little more scrolling to reach size selection.</p>
-<p>Both versions retain the original ABOVE THE MEAN palette, fictional product description, styling advice, and transparent demo-only disclosures.</p>
-</section>
-<section class="ab-report-style-8">
-<h2>Repeat the same checks in both</h2>
-<ol class="ab-report-style-6">
-<li>Open each version at desktop and 375×812 mobile width and find the product, sizes, total and primary action.</li>
-<li>Try adding without selecting a size: expect a clear size error and no bag change.</li>
-<li>Try quantity 0, 11, 1.5 or blank: expect a clear error and no added order.</li>
-<li>Choose size M and quantity 2: expected fictional total $56.00.</li>
-<li>Add the shirt; confirm the bag shows size M, quantity 2 and $56.00.</li>
-<li>Use fake demo name Example Shopper and fake email demo@example.com; click Place demo order (no charge).</li>
-<li>Copy the reference and total, reload in the same browser, and verify both in the order history.</li>
-<li>Repeat in the other version, compare how easy it was to complete the same purchase, and record any hesitation.</li>
-</ol>
-</section>
-<section class="ab-report-style-8">
-<h2>Test results and evidence</h2>
-<p><strong>Status: browser testing pending.</strong> Code paths and expected results above are test instructions, not claims that the student actually performed them. Add the two actual confirmation IDs, totals and pass/fail findings after making real demo orders. Do not publish personal information.</p>
-<p><strong>Classmate observation:</strong> pending. The student must ask a classmate to attempt both paths without coaching, record hesitation, and request a retry after fixes; if reviewer unavailable, document request and contact Professor Williams.</p>
-<p><strong>Provisional launch choice:</strong> A, because the clear product-first path fits the original plan. The final choice is pending side-by-side testing.</p>
-</section>
-<section class="ab-report-style-8">
-<h2>Implementation, ownership and setup</h2>
-<p>AI helped implement the A/B pages, shared checkout logic and comparison documentation. The student supplied the brand direction and must verify browser behavior and decide the final launch version. The single product is fictional; no real payment, shipment, user account or genuine email delivery exists.</p>
-<p>GitHub Pages is static. On GitHub Pages, order history uses browser localStorage, so it lasts after a reload in the same browser but does not sync across devices or browsers. In local development, the existing Node server also writes valid demo orders to SQLite; SQLite cannot run on GitHub Pages.</p>
-<p>Repository: <a href="https://github.com/davidjimen2008-spec/is117-brand-studio">is117-brand-studio</a> · <a href="https://github.com/davidjimen2008-spec/is117-brand-studio/blob/main/PLAN.md">Review 2 plan</a> · <a href="https://github.com/davidjimen2008-spec/is117-brand-studio/issues/7">Issue #7 (review)</a></p>
-<p>Local setup: <code>npm ci</code>, <code>npm start</code>, then open <code>http://127.0.0.1:5173/store-a.html</code> or <code>store-b.html</code>. Test scripts: <code>npm test</code> and <code>npm run test:e2e</code>.</p>
-</section>
-</main><footer class="site-footer wrap"><p>ABOVE THE MEAN / Review 3</p><p>Demo only. No real purchases or payment.</p></footer>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Review 3 · Build A/B · ABOVE THE MEAN</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="ab.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand-link" href="index.html"
+        ><img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="ABOVE THE MEAN"
+          width="175"
+          height="26"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="store-a.html">Store A</a
+        ><a class="nav-link" href="store-b.html">Store B</a
+        ><a class="nav-link" href="index.html">Original shop</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap ab-report-style-0">
+      <p class="eyebrow">IS117-005 · December 5, 2026 · Review 3</p>
+      <h1 class="ab-report-style-1">Build A/B.<br />Same shirt. Two paths.</h1>
+      <p class="product-intro">
+        Compare two shopping paths for the same fictional $28 white T-shirt.
+        Both use shared styling, product content and order data, and both
+        support simulated checkout with browser order history.
+      </p>
+      <div class="ab-version-bar">
+        <a href="store-a.html">OPEN STORE A — BASICS FIRST</a
+        ><a href="store-b.html">OPEN STORE B — IDENTITY FIRST</a>
+      </div>
+      <section class="ab-report-style-8">
+        <h2>The two approaches</h2>
+        <h3 class="ab-report-style-4">Store A — Basics first</h3>
+        <p>
+          The product image, price, size options, quantity and add-to-bag action
+          appear first. This is the preferred direction in the Review 2 plan
+          because shoppers can act quickly without navigating an editorial
+          introduction.
+        </p>
+        <h3 class="ab-report-style-4">Store B — Identity first</h3>
+        <p>
+          A prominent blue editorial brand introduction appears before the same
+          product and checkout. It emphasizes voice and identity but requires a
+          little more scrolling to reach size selection.
+        </p>
+        <p>
+          Both versions retain the original ABOVE THE MEAN palette, fictional
+          product description, styling advice, and transparent demo-only
+          disclosures.
+        </p>
+      </section>
+      <section class="ab-report-style-8">
+        <h2>Repeat the same checks in both</h2>
+        <ol class="ab-report-style-6">
+          <li>
+            Open each version at desktop and 375×812 mobile width and find the
+            product, sizes, total and primary action.
+          </li>
+          <li>
+            Try adding without selecting a size: expect a clear size error and
+            no bag change.
+          </li>
+          <li>
+            Try quantity 0, 11, 1.5 or blank: expect a clear error and no added
+            order.
+          </li>
+          <li>
+            Choose size M and quantity 2: expected fictional total $56.00.
+          </li>
+          <li>
+            Add the shirt; confirm the bag shows size M, quantity 2 and $56.00.
+          </li>
+          <li>
+            Use fake demo name Example Shopper and fake email demo@example.com;
+            click Place demo order (no charge).
+          </li>
+          <li>
+            Copy the reference and total, reload in the same browser, and verify
+            both in the order history.
+          </li>
+          <li>
+            Repeat in the other version, compare how easy it was to complete the
+            same purchase, and record any hesitation.
+          </li>
+        </ol>
+      </section>
+      <section class="ab-report-style-8">
+        <h2>Test results and evidence</h2>
+        <p>
+          <strong>Status: browser testing pending.</strong> Code paths and
+          expected results above are test instructions, not claims that the
+          student actually performed them. Add the two actual confirmation IDs,
+          totals and pass/fail findings after making real demo orders. Do not
+          publish personal information.
+        </p>
+        <p>
+          <strong>Classmate observation:</strong> pending. The student must ask
+          a classmate to attempt both paths without coaching, record hesitation,
+          and request a retry after fixes; if reviewer unavailable, document
+          request and contact Professor Williams.
+        </p>
+        <p>
+          <strong>Provisional launch choice:</strong> A, because the clear
+          product-first path fits the original plan. The final choice is pending
+          side-by-side testing.
+        </p>
+      </section>
+      <section class="ab-report-style-8">
+        <h2>Implementation, ownership and setup</h2>
+        <p>
+          AI helped implement the A/B pages, shared checkout logic and
+          comparison documentation. The student supplied the brand direction and
+          must verify browser behavior and decide the final launch version. The
+          single product is fictional; no real payment, shipment, user account
+          or genuine email delivery exists.
+        </p>
+        <p>
+          GitHub Pages is static. On GitHub Pages, order history uses browser
+          localStorage, so it lasts after a reload in the same browser but does
+          not sync across devices or browsers. In local development, the
+          existing Node server also writes valid demo orders to SQLite; SQLite
+          cannot run on GitHub Pages.
+        </p>
+        <p>
+          Repository:
+          <a href="https://github.com/davidjimen2008-spec/is117-brand-studio"
+            >is117-brand-studio</a
+          >
+          ·
+          <a
+            href="https://github.com/davidjimen2008-spec/is117-brand-studio/blob/main/PLAN.md"
+            >Review 2 plan</a
+          >
+          ·
+          <a
+            href="https://github.com/davidjimen2008-spec/is117-brand-studio/issues/7"
+            >Issue #7 (review)</a
+          >
+        </p>
+        <p>
+          Local setup: <code>npm ci</code>, <code>npm start</code>, then open
+          <code>http://127.0.0.1:5173/store-a.html</code> or
+          <code>store-b.html</code>. Test scripts: <code>npm test</code> and
+          <code>npm run test:e2e</code>.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <p>ABOVE THE MEAN / Review 3</p>
+      <p>Demo only. No real purchases or payment.</p>
+    </footer>
+  </body>
+</html>

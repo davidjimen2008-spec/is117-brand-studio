@@ -1,58 +1,163 @@
 /* Dedicated Review 3 A/B styles. Existing shared brand colors and design are reused. */
-.ab-version-bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.2rem 0;border-bottom:1px solid var(--color-line);font-size:.85rem}
-
-.ab-version-bar strong{color:var(--color-accent)}
-
-.ab-version-bar a{font-weight:700;color:var(--color-accent)}
-
-.ab-quantity{margin-top:1.3rem}
-
-.ab-quantity label,.ab-checkout label{display:block;font-weight:650;font-size:.85rem;margin:.8rem 0 .35rem}
-
-.ab-quantity input,.ab-checkout input{width:100%;max-width:23rem;min-height:45px;border:1px solid var(--color-line);background:#fff;padding:.55rem .8rem;color:var(--color-ink);border-radius:0}
-
-.ab-live-total,.ab-bag-total{margin:1rem 0;font-size:1.05rem}
-
-.ab-order-panel{min-width:0}
-
-.ab-checkout{padding:1.5rem 0;border-top:1px solid var(--color-line);margin-top:1.2rem}
-
-.ab-checkout h3{margin:0 0 .65rem}
-
-.ab-checkout button{margin-top:1.3rem}
-
-#checkout-message{margin-top:1rem;overflow-wrap:anywhere;font-weight:650}
-
-.ab-history{padding:3rem 0 5rem;border-top:1px solid var(--color-line)}
-
-.ab-history h2{margin:.5rem 0 1.3rem}
-
-.ab-history-list{padding-left:1.4rem;margin-top:1.3rem}
-
-.ab-history-list li{padding:1rem;margin-bottom:.65rem;background:#fff;border:1px solid var(--color-line);overflow-wrap:anywhere}
-
-.ab-editorial{margin-top:2rem;background:#163b86;color:white;padding:clamp(2rem,5vw,5rem);min-height:360px;display:flex;flex-direction:column;align-items:flex-start;gap:1.2rem;justify-content:center}
-
-.ab-editorial h2{font-size:clamp(3rem,7vw,6rem);max-width:800px;line-height:1}
-
-.ab-editorial p{max-width:620px}
-
-.ab-editorial .button{background:white;color:#163b86}
-
-@media (width <= 700px) {
-  .ab-version-bar { flex-direction: column; }
-
-  .ab-editorial { min-height: 0; padding: 2rem; }
-
-  .ab-history { padding-top: 2rem; }
+.ab-version-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 0.85rem;
 }
 
-.ab-report-style-0{padding-top:3rem;padding-bottom:5rem;max-width:1100px}
+.ab-version-bar strong {
+  color: var(--color-accent);
+}
 
-.ab-report-style-1{font-size:clamp(2.5rem,6vw,5rem);margin:1.3rem 0}
+.ab-version-bar a {
+  font-weight: 700;
+  color: var(--color-accent);
+}
 
-.ab-report-style-8{margin-top:3rem}
+.ab-quantity {
+  margin-top: 1.3rem;
+}
 
-.ab-report-style-4{margin-top:2rem}
+.ab-quantity label,
+.ab-checkout label {
+  display: block;
+  font-weight: 650;
+  font-size: 0.85rem;
+  margin: 0.8rem 0 0.35rem;
+}
 
-.ab-report-style-6{padding-left:1.5rem;margin-top:1rem;line-height:2}
+.ab-quantity input,
+.ab-checkout input {
+  width: 100%;
+  max-width: 23rem;
+  min-height: 45px;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  padding: 0.55rem 0.8rem;
+  color: var(--color-ink);
+  border-radius: 0;
+}
+
+.ab-live-total,
+.ab-bag-total {
+  margin: 1rem 0;
+  font-size: 1.05rem;
+}
+
+.ab-order-panel {
+  min-width: 0;
+}
+
+.ab-checkout {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-line);
+  margin-top: 1.2rem;
+}
+
+.ab-checkout h3 {
+  margin: 0 0 0.65rem;
+}
+
+.ab-checkout button {
+  margin-top: 1.3rem;
+}
+
+#checkout-message {
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+.ab-history {
+  padding: 3rem 0 5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.ab-history h2 {
+  margin: 0.5rem 0 1.3rem;
+}
+
+.ab-history-list {
+  padding-left: 1.4rem;
+  margin-top: 1.3rem;
+}
+
+.ab-history-list li {
+  padding: 1rem;
+  margin-bottom: 0.65rem;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  overflow-wrap: anywhere;
+}
+
+.ab-editorial {
+  margin-top: 2rem;
+  background: #163b86;
+  color: white;
+  padding: clamp(2rem, 5vw, 5rem);
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  justify-content: center;
+}
+
+.ab-editorial h2 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  max-width: 800px;
+  line-height: 1;
+}
+
+.ab-editorial p {
+  max-width: 620px;
+}
+
+.ab-editorial .button {
+  background: white;
+  color: #163b86;
+}
+
+@media (width <= 700px) {
+  .ab-version-bar {
+    flex-direction: column;
+  }
+
+  .ab-editorial {
+    min-height: 0;
+    padding: 2rem;
+  }
+
+  .ab-history {
+    padding-top: 2rem;
+  }
+}
+
+.ab-report-style-0 {
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+  max-width: 1100px;
+}
+
+.ab-report-style-1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  margin: 1.3rem 0;
+}
+
+.ab-report-style-8 {
+  margin-top: 3rem;
+}
+
+.ab-report-style-4 {
+  margin-top: 2rem;
+}
+
+.ab-report-style-6 {
+  padding-left: 1.5rem;
+  margin-top: 1rem;
+  line-height: 2;
+}
