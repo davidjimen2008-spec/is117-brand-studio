@@ -111,7 +111,7 @@
     }
     const name = document.querySelector("#demo-name").value.trim();
     const email = document.querySelector("#demo-email").value.trim();
-    if (!name || !email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!name || !email || !email.includes("@") || !email.split("@")[1]?.includes(".")) {
       checkoutMessage.textContent = "Use a fictional name and a valid-looking fake email, such as demo@example.com.";
       return;
     }
