@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="ABOVE THE MEAN is everyday streetwear with a point of view. Explore the white T-shirt and its demo-only size and bag experience."
+    />
+    <title>ABOVE THE MEAN — Store B · Build A/B</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="ab.css" />
+    <script src="ab-shop.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="Above The Mean storefront home"
+        ><img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="Above The Mean"
+          width="175"
+          height="26"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html" aria-current="page">Shop</a>
+        <a class="nav-link" href="styleguide.html">Style guide</a>
+        <a class="nav-link" href="store-a.html">Store A</a>
+        <a class="nav-link" href="store-b.html">Store B</a>
+        <a class="nav-link" href="build-ab.html">Build A/B</a>
+        <a class="nav-link" href="explorations.html">Hero studies</a>
+        <a class="nav-link" href="studio.html"
+          >Studio <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+      <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
+        >Demo bag <span id="bag-count" class="bag-count">0</span></a
+      >
+    </header>
+
+    <main id="main" data-store-version="B">
+      <div class="wrap ab-version-bar"><strong>Store B · Identity-first</strong><span>IS117 Review 3 · Same shirt · Same demo price</span><a href="build-ab.html">Compare the two stores</a></div>
+      <section class="ab-editorial wrap" aria-labelledby="editorial-title"><p class="eyebrow">ABOVE THE MEAN / YOUR EVERYDAY POINT OF VIEW</p><h2 id="editorial-title">Everyday, with an edge.</h2><p>The white tee. One simple piece, many ways to make it your own. See the story, then choose your size.</p><a class="button button-primary" href="#product">Shop the demo white tee</a></section>
+      <section
+        id="product"
+        class="product-section wrap"
+        aria-labelledby="product-title"
+      >
+        <div class="product-visual">
+          <div class="product-image-frame">
+            <div class="visual-label">
+              <span>001 / EVERYWO/MAN'S ATM</span>
+              <span>Styling reference</span>
+            </div>
+            <img
+              class="wearer-image"
+              src="assets/stock-tee-worn-pexels-17858295.jpg"
+              alt="Stock photo of a person wearing a plain white T-shirt and jeans; it is not the demo product."
+              width="500"
+              height="750"
+              fetchpriority="high"
+            />
+            <aside class="product-illustration">
+              <span class="micro-label">Demo tee illustration</span>
+              <img
+                src="assets/white-shirt.svg"
+                alt="Illustration of the plain white demo T-shirt"
+                width="800"
+                height="880"
+              />
+            </aside>
+          </div>
+          <div class="image-caption">
+            <span
+              >Stock styling photo—not the demo product or an endorsement.</span
+            >
+            <a
+              href="https://www.pexels.com/photo/standing-man-in-jeans-and-white-t-shirt-17858295/"
+              target="_blank"
+              rel="noreferrer"
+              >Photo: Estefania Milazzo / Pexels</a
+            >
+          </div>
+        </div>
+        <div class="product-information">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span> ABOVE THE MEAN /
+            STREETWEAR / DEMO ONLY
+          </p>
+          <h1 id="product-title">EVERYWO/<wbr />MAN'S ATM</h1>
+          <p class="product-intro">
+            Everyday streetwear with a step-up point of view, without the hard
+            sell.
+          </p>
+          <p class="muted product-description">
+            A white T-shirt, presented as everyday streetwear with a point of
+            view.
+          </p>
+          <p class="identity-note">
+            Everyday style has room for every point of view.
+          </p>
+          <details class="style-tip-card">
+            <summary>
+              Three free ways to style a white tee
+              <span aria-hidden="true">+</span>
+            </summary>
+            <ul>
+              <li>Layer it under an open overshirt.</li>
+              <li>Tuck it into trousers you already wear.</li>
+              <li>Use it as a base under a favorite jacket.</li>
+            </ul>
+            <p class="field-help">Ideas only. No signup or purchase needed.</p>
+          </details>
+          <div class="price-row">
+            <p class="price">$28 <span>USD</span></p>
+            <span class="micro-label">Fictional demo price</span>
+          </div>
+          <form id="product-form" class="product-form" novalidate>
+            <fieldset aria-describedby="size-help size-error">
+              <legend>Choose a size</legend>
+              <p id="size-help" class="field-help">
+                Demo sizes: S, M, L, and XL.
+              </p>
+              <div class="size-options">
+                <label class="size-option"
+                  ><input type="radio" name="size" value="S" /><span
+                    >S</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="M" /><span
+                    >M</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="L" /><span
+                    >L</span
+                  ></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="size" value="XL" /><span
+                    >XL</span
+                  ></label
+                >
+              </div>
+              <p id="size-error" class="field-error" role="alert" hidden>
+                Choose a size before adding the shirt to your demo bag.
+              </p>
+            </fieldset>
+            <div class="ab-quantity">
+              <label for="quantity">Quantity (1–10)</label>
+              <input id="quantity" name="quantity" type="number" min="1" max="10" step="1" value="1" required />
+              <p id="quantity-error" class="field-error" role="alert" hidden>Enter a whole-number quantity between 1 and 10.</p>
+            </div>
+            <p class="ab-live-total">Demo total: <strong id="live-total">$28.00</strong> USD</p>
+            <button class="button button-primary add-button" type="submit">
+              Add to demo bag <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+          <p class="demo-disclaimer">
+            A classroom interaction using fictional product data. No real order,
+            payment, or personal information is collected. On GitHub Pages, fictional demo orders are kept only in this browser. The local Node development server also supports a separate SQLite demo backend.
+          </p>
+          <dl class="product-facts">
+            <div>
+              <dt>Color</dt>
+              <dd>White</dd>
+            </div>
+            <div>
+              <dt>Brand identity</dt>
+              <dd>ABOVE THE MEAN</dd>
+            </div>
+            <div>
+              <dt>Product claims</dt>
+              <dd>None supplied</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="demo-bag" class="bag-section wrap" aria-labelledby="bag-title">
+        <div>
+          <p class="eyebrow">A safe simulated purchase</p>
+          <h2 id="bag-title">Your demo bag.</h2>
+          <p class="field-help">No payment, shipping, account or real customer information. The same fictional white tee in both versions.</p>
+        </div>
+        <div class="bag-details ab-order-panel">
+          <p id="bag-status" class="bag-message" role="status" aria-live="polite">Your demo bag is empty. Choose a size and quantity.</p>
+          <ul id="bag-items" class="bag-items"></ul>
+          <p class="ab-bag-total">Bag total: <strong id="bag-total">$0.00</strong></p>
+          <button id="clear-bag" class="text-button" type="button" disabled>Empty demo bag</button>
+          <form id="checkout-form" class="ab-checkout" novalidate>
+            <h3>Complete your demo order</h3>
+            <label for="demo-name">Fictional shopper name</label>
+            <input id="demo-name" type="text" value="Example Shopper" autocomplete="off" required maxlength="80" />
+            <label for="demo-email">Fictional email (not sent anywhere)</label>
+            <input id="demo-email" type="email" value="demo@example.com" autocomplete="off" required maxlength="100" />
+            <p class="field-help">Use fake information only. Name and email are checked but never saved, sent, or added to order history.</p>
+            <button class="button button-primary" type="submit">Place demo order — no charge</button>
+            <p id="checkout-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+      <section id="order-history" class="wrap ab-history" aria-labelledby="history-title">
+        <p class="eyebrow">Reload-proof browser records</p>
+        <h2 id="history-title">Demo order history.</h2>
+        <p class="field-help">Orders are stored in this browser using localStorage on GitHub Pages. Reopen this page after a reload to find the same reference and total. These are fictional transactions, not SQLite/server records.</p>
+        <ol id="order-history-list" class="ab-history-list"></ol>
+        <p id="history-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <p>ABOVE THE MEAN <span class="footer-separator"> / </span> Streetwear</p>
+      <p class="footer-tagline">
+        Fictional demo product. Simulated checkout only; no charge or shipment.
+      </p>
+      <a href="https://github.com/davidjimen2008-spec/is117-brand-studio#readme"
+        >Project README <span aria-hidden="true">↗</span></a
+      >
+    </footer>
+  </body>
+</html>
