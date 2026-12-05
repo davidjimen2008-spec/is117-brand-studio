@@ -223,3 +223,9 @@
     scale: 1;
   }
 }
+
+/* Review 4: gallery controls remain readable and keyboard accessible. */
+.ab-gallery-controls button:focus-visible { outline: 3px solid #163b86; outline-offset: 3px; }
+.ab-gallery-controls button:disabled { opacity: .5; cursor: not-allowed; }
+.ab-gallery-controls #gallery-level { font-variant-numeric: tabular-nums; min-width: 3rem; }
+.product-image-frame.ab-shirt-only .product-illustration { z-index: 2; }
