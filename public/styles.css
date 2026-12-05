@@ -1442,3 +1442,113 @@ legend {
     animation: none !important;
   }
 }
+
+/* Shared ATM navigation: compact visual destinations. */
+.site-header {
+  gap: clamp(1rem, 2vw, 2rem);
+  flex-wrap: wrap;
+  padding-block: 1rem;
+  border-bottom: 2px solid #204ac8;
+}
+
+.site-header .main-nav {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.site-header .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid transparent;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.site-header .nav-link::before {
+  content: "";
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  background: currentcolor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+.site-header .nav-link:hover {
+  background: #e6ebfa;
+  color: #204ac8;
+}
+
+.site-header .nav-link[aria-current="page"] {
+  background: #204ac8;
+  color: #fff;
+  border-color: #204ac8;
+}
+
+.site-header .bag-link {
+  background: #101827;
+  color: #fff;
+  padding: 0.65rem 0.9rem;
+}
+
+.site-header .bag-count {
+  background: #204ac8;
+  border-color: #fff;
+}
+
+.site-header a:focus-visible {
+  outline: 2px solid #204ac8;
+  outline-offset: 3px;
+}
+
+.site-header .nav-link[href="index.html"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h18l-2 12H5z M8 9V6a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+}
+
+.site-header .nav-link[href="styleguide.html"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v16H4z M4 10h16 M10 10v10'/%3E%3C/svg%3E");
+}
+
+.site-header .nav-link[href="store-a.html"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v16H4z M7 16l5-10 5 10 M9 13h6'/%3E%3C/svg%3E");
+}
+
+.site-header .nav-link[href="store-b.html"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v16H4z M9 7h4a3 3 0 0 1 0 6H9z M9 13h5a2 2 0 0 1 0 4H9z'/%3E%3C/svg%3E");
+}
+
+.site-header .nav-link[href="build-ab.html"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h7v14H4z M13 5h7v14h-7z'/%3E%3C/svg%3E");
+}
+
+.site-header .nav-link[href="improve.html"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 18l6-6 4 3 6-10 M15 5h5v5'/%3E%3C/svg%3E");
+}
+
+.site-header .nav-link[href="explorations.html"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h18v16H3z M3 16l6-6 5 5 3-3 4 4'/%3E%3C/svg%3E");
+}
+
+.site-header .nav-link[href="studio.html"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v16H4z M8 12h8 M12 8v8'/%3E%3C/svg%3E");
+}
+
+@media (width <= 760px) {
+  .site-header .main-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .site-header .nav-link {
+    white-space: normal;
+    border-color: var(--color-line);
+  }
+}
