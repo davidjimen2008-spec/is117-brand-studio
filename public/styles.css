@@ -1462,7 +1462,9 @@ legend {
   border: 1px solid transparent;
   font-weight: 600;
   white-space: nowrap;
-  transition: background 160ms ease, color 160ms ease;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
 }
 
 .site-header .nav-link::before {
