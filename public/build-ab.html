@@ -4,22 +4,22 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header wrap"><a class="brand-link" href="index.html"><img class="wordmark" src="assets/wordmark.svg" alt="ABOVE THE MEAN" width="175" height="26"></a><nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="store-a.html">Store A</a><a class="nav-link" href="store-b.html">Store B</a><a class="nav-link" href="index.html">Original shop</a></nav></header>
-<main id="main" class="wrap" style="padding-top:3rem;padding-bottom:5rem;max-width:1100px">
+<main id="main" class="wrap" class="ab-report-style-0">
 <p class="eyebrow">IS117-005 · December 5, 2026 · Review 3</p>
-<h1 style="font-size:clamp(2.5rem,6vw,5rem);margin:1.3rem 0">Build A/B.<br>Same shirt. Two paths.</h1>
+<h1 class="ab-report-style-1">Build A/B.<br>Same shirt. Two paths.</h1>
 <p class="product-intro">Compare two shopping paths for the same fictional $28 white T-shirt. Both use shared styling, product content and order data, and both support simulated checkout with browser order history.</p>
 <div class="ab-version-bar"><a href="store-a.html">OPEN STORE A — BASICS FIRST</a><a href="store-b.html">OPEN STORE B — IDENTITY FIRST</a></div>
-<section style="margin-top:3rem">
+<section class="ab-report-style-8">
 <h2>The two approaches</h2>
-<h3 style="margin-top:2rem">Store A — Basics first</h3>
+<h3 class="ab-report-style-4">Store A — Basics first</h3>
 <p>The product image, price, size options, quantity and add-to-bag action appear first. This is the preferred direction in the Review 2 plan because shoppers can act quickly without navigating an editorial introduction.</p>
-<h3 style="margin-top:2rem">Store B — Identity first</h3>
+<h3 class="ab-report-style-4">Store B — Identity first</h3>
 <p>A prominent blue editorial brand introduction appears before the same product and checkout. It emphasizes voice and identity but requires a little more scrolling to reach size selection.</p>
 <p>Both versions retain the original ABOVE THE MEAN palette, fictional product description, styling advice, and transparent demo-only disclosures.</p>
 </section>
-<section style="margin-top:3rem">
+<section class="ab-report-style-8">
 <h2>Repeat the same checks in both</h2>
-<ol style="padding-left:1.5rem;margin-top:1rem;line-height:2">
+<ol class="ab-report-style-6">
 <li>Open each version at desktop and 375×812 mobile width and find the product, sizes, total and primary action.</li>
 <li>Try adding without selecting a size: expect a clear size error and no bag change.</li>
 <li>Try quantity 0, 11, 1.5 or blank: expect a clear error and no added order.</li>
@@ -30,13 +30,13 @@
 <li>Repeat in the other version, compare how easy it was to complete the same purchase, and record any hesitation.</li>
 </ol>
 </section>
-<section style="margin-top:3rem">
+<section class="ab-report-style-8">
 <h2>Test results and evidence</h2>
 <p><strong>Status: browser testing pending.</strong> Code paths and expected results above are test instructions, not claims that the student actually performed them. Add the two actual confirmation IDs, totals and pass/fail findings after making real demo orders. Do not publish personal information.</p>
 <p><strong>Classmate observation:</strong> pending. The student must ask a classmate to attempt both paths without coaching, record hesitation, and request a retry after fixes; if reviewer unavailable, document request and contact Professor Williams.</p>
 <p><strong>Provisional launch choice:</strong> A, because the clear product-first path fits the original plan. The final choice is pending side-by-side testing.</p>
 </section>
-<section style="margin-top:3rem">
+<section class="ab-report-style-8">
 <h2>Implementation, ownership and setup</h2>
 <p>AI helped implement the A/B pages, shared checkout logic and comparison documentation. The student supplied the brand direction and must verify browser behavior and decide the final launch version. The single product is fictional; no real payment, shipment, user account or genuine email delivery exists.</p>
 <p>GitHub Pages is static. On GitHub Pages, order history uses browser localStorage, so it lasts after a reload in the same browser but does not sync across devices or browsers. In local development, the existing Node server also writes valid demo orders to SQLite; SQLite cannot run on GitHub Pages.</p>

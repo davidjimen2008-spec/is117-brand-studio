@@ -20,3 +20,9 @@
 .ab-editorial p{max-width:620px}
 .ab-editorial .button{background:white;color:#163b86}
 @media(max-width:700px){.ab-version-bar{flex-direction:column}.ab-editorial{min-height:0;padding:2rem}.ab-history{padding-top:2rem}}
+
+.ab-report-style-0{padding-top:3rem;padding-bottom:5rem;max-width:1100px}
+.ab-report-style-1{font-size:clamp(2.5rem,6vw,5rem);margin:1.3rem 0}
+.ab-report-style-8{margin-top:3rem}
+.ab-report-style-4{margin-top:2rem}
+.ab-report-style-6{padding-left:1.5rem;margin-top:1rem;line-height:2}
