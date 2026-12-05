@@ -97,8 +97,27 @@
 }
 
 .improve-page a:not(.button) {
-  text-decoration: underline;
+  display: inline-block;
+  padding: 0.65rem 0.9rem;
+  margin: 0.25rem 0.15rem;
+  border: 1px solid #204ac8;
+  background: #204ac8;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
   overflow-wrap: anywhere;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.improve-page a:not(.button):hover {
+  background: #101827;
+  transform: translateY(-2px);
+}
+
+.improve-page a:focus-visible {
+  outline: 3px solid #204ac8;
+  outline-offset: 4px;
 }
 
 @media (width <= 700px) {
@@ -107,5 +126,66 @@
   .improve-features,
   .improve-steps {
     grid-template-columns: 1fr;
+  }
+}
+
+body:has(.improve-page) {
+  background-color: #f4f3ee;
+  background-image: linear-gradient(90deg, rgb(32 74 200 / 5%) 1px, transparent 1px), linear-gradient(rgb(32 74 200 / 5%) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.improve-hero {
+  background: #101827;
+  color: #fff;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-bottom: 8px solid #204ac8;
+}
+
+.improve-hero .eyebrow {
+  color: #b7caff;
+}
+
+.improve-hero .button {
+  background: #204ac8;
+  color: #fff;
+  border-color: #204ac8;
+}
+
+.improve-hero figure {
+  border: 1px solid #7283a7;
+  padding: 0.5rem;
+}
+
+.improve-section {
+  border-top: 3px solid #204ac8;
+}
+
+.improve-section > .eyebrow {
+  color: #204ac8;
+  font-weight: 800;
+}
+
+.improve-card,
+.improve-steps article {
+  background: #fff;
+  box-shadow: 4px 4px 0 rgb(32 74 200 / 12%);
+}
+
+.improve-grid .improve-card:first-child {
+  border-top: 4px solid #204ac8;
+}
+
+.improve-steps article {
+  border-left: 4px solid #204ac8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .improve-page a:not(.button) {
+    transition: none;
+  }
+
+  .improve-page a:not(.button):hover {
+    transform: none;
   }
 }
