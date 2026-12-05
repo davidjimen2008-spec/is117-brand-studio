@@ -165,13 +165,13 @@
 .ab-gallery-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem;
+  gap: 0.5rem;
   align-items: center;
   padding: 1rem 0;
 }
 
 .ab-gallery-controls button {
-  padding: .6rem .9rem;
+  padding: 0.6rem 0.9rem;
   border: 1px solid currentcolor;
   background: white;
   cursor: pointer;

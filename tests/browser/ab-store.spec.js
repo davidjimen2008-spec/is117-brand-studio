@@ -75,18 +75,28 @@ test("orders from Store A appear in Store B history within one browser", async (
   );
 });
 
-
-test("peer-requested gallery controls work in both versions", async ({ page }) => {
+test("peer-requested gallery controls work in both versions", async ({
+  page,
+}) => {
   for (const version of ["a", "b"]) {
     await page.goto("/store-" + version + ".html");
     const frame = page.locator(".product-image-frame");
-    await expect(page.locator("#gallery-model")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#gallery-model")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await page.locator("#gallery-shirt").click();
     await expect(frame).toHaveClass(/ab-shirt-only/);
-    await expect(page.locator("#gallery-shirt")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#gallery-shirt")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await page.getByRole("button", { name: "Zoom in" }).click();
     await expect(page.locator("#gallery-level")).toHaveText("125%");
-    await expect(page.locator(".product-illustration img")).toHaveCSS("transform", "matrix(1.25, 0, 0, 1.25, 0, 0)");
+    await expect(page.locator(".product-illustration img")).toHaveCSS(
+      "transform",
+      "matrix(1.25, 0, 0, 1.25, 0, 0)",
+    );
     await page.reload();
     await expect(page.locator("#gallery-level")).toHaveText("100%");
     await page.locator("#gallery-model").click();

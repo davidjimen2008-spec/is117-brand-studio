@@ -1,74 +1,202 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="ABOVE THE MEAN Review 4 Improve: peer feedback, live stores, decision, fix, verification and reviewer retry." />
-  <title>Review 4 — Improve — ABOVE THE MEAN</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="ab.css" />
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="brand-link" href="index.html"><img class="wordmark" src="assets/wordmark.svg" alt="ABOVE THE MEAN" width="175" height="26" /></a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-link" href="store-a.html">Store A</a>
-      <a class="nav-link" href="store-b.html">Store B</a>
-      <a class="nav-link" href="build-ab.html">Build A/B</a>
-      <a class="nav-link" href="index.html">Original shop</a>
-    </nav>
-  </header>
-  <main id="main" class="wrap ab-report-style-0">
-    <p class="eyebrow">IS117-005 · December 5, 2026 · Review 4</p>
-    <h1 class="ab-report-style-1">Improve.<br />Make the shirt easier to inspect.</h1>
-    <p class="product-intro">Based on classmate feedback, I kept the product-first Store A layout and added tools to inspect the shirt image. Both versions remain live. This is a fictional classroom store, not a real commercial checkout.</p>
-    <div class="ab-version-bar">
-      <a href="store-a.html">LAUNCH CHOICE — STORE A</a>
-      <a href="store-b.html">ALTERNATIVE — STORE B</a>
-      <a href="build-ab.html">REVIEW 3 — BUILD A/B</a>
-    </div>
-    <section class="ab-report-style-8">
-      <h2>1. The shopper and chosen version</h2>
-      <p>A student shopper should understand the $28 fictional white T-shirt offer, choose S–XL and quantity 1–10, check the demo total, place a simulated order and locate the same reference and total after reloading the browser. I chose <strong>Store A — basics first</strong> because I found its controls easier to reach than Store B's editorial-first introduction. Shakti also preferred Store A.</p>
-    </section>
-    <section class="ab-report-style-8">
-      <h2>2. Actual classmate feedback</h2>
-      <p>The student reports that Shakti tried both stores and preferred A. She asked for a subtle hover animation on the photo of the person wearing the shirt, a way to view the shirt by itself and controls to zoom in and out. She did not provide measured completion times or a step-by-step checkout log.</p>
-      <p><a href="https://github.com/davidjimen2008-spec/is117-brand-studio/issues/9">Peer feedback, decision and retry request — GitHub issue #9</a></p>
-    </section>
-    <section class="ab-report-style-8">
-      <h2>3. Decision and meaningful change</h2>
-      <p><strong>Fix now:</strong> Accept all three requests because seeing the product closely is directly relevant to shopping. Add model and shirt-only views, plus zoom-in/out buttons with a percentage indicator and a small hover effect. Apply them in both stores so the comparison stays fair. The shirt-only view is the existing illustrated demo tee; it is <strong>not</strong> a new photograph of a physical product.</p>
-      <p><a href="https://github.com/davidjimen2008-spec/is117-brand-studio/commit/c3994dfe577054a1a2f2e5d3546547c826b71728">Initial gallery implementation</a> · <a href="https://github.com/davidjimen2008-spec/is117-brand-studio/commits/main/">Follow-up fix and verification commits</a></p>
-      <p>The initial gallery commit had a publishing check failure due to an accessibility attribute on a generic container; the follow-up change corrects this and adds automated gallery checks. The same follow-up corrects two reporting typos in the previous Build A/B record.</p>
-    </section>
-    <section class="ab-report-style-8">
-      <h2>4. Repeat the shopping task without coaching</h2>
-      <ol class="ab-report-style-6">
-        <li>Open Store A and explain the fictional offer and its $28 unit price.</li>
-        <li>Inspect the model photo; switch to Shirt only; zoom in and out; describe whether the change helps.</li>
-        <li>Choose size M and quantity 2; confirm the live total is $56.00.</li>
-        <li>Place a demo order using only the supplied fictional name and email; record the reference and $56.00 total.</li>
-        <li>Reload the same browser; locate the matching order reference and total in Demo order history.</li>
-        <li>Repeat in Store B, checking whether the page, buttons, links and checkout fit on a phone screen.</li>
-        <li>After the fix, have Shakti repeat the same task and comment on issue #9 with what she found.</li>
-      </ol>
-      <p><strong>Reviewer retry: not yet confirmed.</strong> Shakti has been asked to retry. No repeat result, timing or hesitation log is being invented. Keep issue #9 open until she reports her actual findings.</p>
-    </section>
-    <section class="ab-report-style-8">
-      <h2>5. Check evidence and limits</h2>
-      <p>Before the gallery change, the student reported that both stores passed the size, quantity, invalid-entry, $56 checkout and post-reload history checks. <a href="https://github.com/davidjimen2008-spec/is117-brand-studio/actions/runs/47493828162">The earlier automated checks passed</a>. Automated post-improvement gallery tests were added to this project's browser test suite; passing publication for this newer revision should be confirmed in <a href="https://github.com/davidjimen2008-spec/is117-brand-studio/actions">GitHub Actions</a>.</p>
-      <p>Browser history is saved in localStorage on GitHub Pages, not a shared database. It persists within the same browser unless site data is cleared. Local development separately supports a Node/SQLite demo backend. No money is charged, no physical shirt is ordered and fictional checkout names/emails are not stored.</p>
-      <p><strong>Student's responsibility:</strong> manually check mobile fit, all links, the hover, the shirt-only and zoom controls, demo checkout and matching saved total after reload. Automated checks do not prove a classmate's uncoached experience. Report any problem in issue #9.</p>
-    </section>
-    <section class="ab-report-style-8">
-      <h2>6. Repository, setup and AI disclosure</h2>
-      <p><a href="https://github.com/davidjimen2008-spec/is117-brand-studio">GitHub repository</a> · <a href="https://github.com/davidjimen2008-spec/is117-brand-studio/blob/main/PLAN.md">Project plan and user stories</a> · <a href="build-ab.html">Both versions and prior test report</a></p>
-      <p>Local setup: <code>npm ci</code>, <code>npm start</code>, then open <code>/store-a.html</code> or <code>/store-b.html</code>. Run <code>npm run check</code> for formatting, lint, unit, integration and browser tests.</p>
-      <p>The student selected the layout, reported the peer's requested changes and tested the earlier checkout. AI assisted with code, page documentation, follow-up fixes and automated tests. The reviewer retry remains an outstanding human check. If reviewer confirmation is delayed, document the request and contact Professor Williams.</p>
-    </section>
-  </main>
-  <footer class="site-footer wrap"><p>ABOVE THE MEAN / Review 4 · Classroom demo only</p></footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="ABOVE THE MEAN Review 4 Improve: peer feedback, live stores, decision, fix, verification and reviewer retry."
+    />
+    <title>Review 4 — Improve — ABOVE THE MEAN</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="ab.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand-link" href="index.html"
+        ><img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="ABOVE THE MEAN"
+          width="175"
+          height="26"
+      /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="store-a.html">Store A</a>
+        <a class="nav-link" href="store-b.html">Store B</a>
+        <a class="nav-link" href="build-ab.html">Build A/B</a>
+        <a class="nav-link" href="index.html">Original shop</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap ab-report-style-0">
+      <p class="eyebrow">IS117-005 · December 5, 2026 · Review 4</p>
+      <h1 class="ab-report-style-1">
+        Improve.<br />Make the shirt easier to inspect.
+      </h1>
+      <p class="product-intro">
+        Based on classmate feedback, I kept the product-first Store A layout and
+        added tools to inspect the shirt image. Both versions remain live. This
+        is a fictional classroom store, not a real commercial checkout.
+      </p>
+      <div class="ab-version-bar">
+        <a href="store-a.html">LAUNCH CHOICE — STORE A</a>
+        <a href="store-b.html">ALTERNATIVE — STORE B</a>
+        <a href="build-ab.html">REVIEW 3 — BUILD A/B</a>
+      </div>
+      <section class="ab-report-style-8">
+        <h2>1. The shopper and chosen version</h2>
+        <p>
+          A student shopper should understand the $28 fictional white T-shirt
+          offer, choose S–XL and quantity 1–10, check the demo total, place a
+          simulated order and locate the same reference and total after
+          reloading the browser. I chose
+          <strong>Store A — basics first</strong> because I found its controls
+          easier to reach than Store B's editorial-first introduction. Shakti
+          also preferred Store A.
+        </p>
+      </section>
+      <section class="ab-report-style-8">
+        <h2>2. Actual classmate feedback</h2>
+        <p>
+          The student reports that Shakti tried both stores and preferred A. She
+          asked for a subtle hover animation on the photo of the person wearing
+          the shirt, a way to view the shirt by itself and controls to zoom in
+          and out. She did not provide measured completion times or a
+          step-by-step checkout log.
+        </p>
+        <p>
+          <a
+            href="https://github.com/davidjimen2008-spec/is117-brand-studio/issues/9"
+            >Peer feedback, decision and retry request — GitHub issue #9</a
+          >
+        </p>
+      </section>
+      <section class="ab-report-style-8">
+        <h2>3. Decision and meaningful change</h2>
+        <p>
+          <strong>Fix now:</strong> Accept all three requests because seeing the
+          product closely is directly relevant to shopping. Add model and
+          shirt-only views, plus zoom-in/out buttons with a percentage indicator
+          and a small hover effect. Apply them in both stores so the comparison
+          stays fair. The shirt-only view is the existing illustrated demo tee;
+          it is <strong>not</strong> a new photograph of a physical product.
+        </p>
+        <p>
+          <a
+            href="https://github.com/davidjimen2008-spec/is117-brand-studio/commit/c3994dfe577054a1a2f2e5d3546547c826b71728"
+            >Initial gallery implementation</a
+          >
+          ·
+          <a
+            href="https://github.com/davidjimen2008-spec/is117-brand-studio/commits/main/"
+            >Follow-up fix and verification commits</a
+          >
+        </p>
+        <p>
+          The initial gallery commit had a publishing check failure due to an
+          accessibility attribute on a generic container; the follow-up change
+          corrects this and adds automated gallery checks. The same follow-up
+          corrects two reporting typos in the previous Build A/B record.
+        </p>
+      </section>
+      <section class="ab-report-style-8">
+        <h2>4. Repeat the shopping task without coaching</h2>
+        <ol class="ab-report-style-6">
+          <li>
+            Open Store A and explain the fictional offer and its $28 unit price.
+          </li>
+          <li>
+            Inspect the model photo; switch to Shirt only; zoom in and out;
+            describe whether the change helps.
+          </li>
+          <li>
+            Choose size M and quantity 2; confirm the live total is $56.00.
+          </li>
+          <li>
+            Place a demo order using only the supplied fictional name and email;
+            record the reference and $56.00 total.
+          </li>
+          <li>
+            Reload the same browser; locate the matching order reference and
+            total in Demo order history.
+          </li>
+          <li>
+            Repeat in Store B, checking whether the page, buttons, links and
+            checkout fit on a phone screen.
+          </li>
+          <li>
+            After the fix, have Shakti repeat the same task and comment on issue
+            #9 with what she found.
+          </li>
+        </ol>
+        <p>
+          <strong>Reviewer retry: not yet confirmed.</strong> Shakti has been
+          asked to retry. No repeat result, timing or hesitation log is being
+          invented. Keep issue #9 open until she reports her actual findings.
+        </p>
+      </section>
+      <section class="ab-report-style-8">
+        <h2>5. Check evidence and limits</h2>
+        <p>
+          Before the gallery change, the student reported that both stores
+          passed the size, quantity, invalid-entry, $56 checkout and post-reload
+          history checks.
+          <a
+            href="https://github.com/davidjimen2008-spec/is117-brand-studio/actions/runs/47493828162"
+            >The earlier automated checks passed</a
+          >. Automated post-improvement gallery tests were added to this
+          project's browser test suite; passing publication for this newer
+          revision should be confirmed in
+          <a
+            href="https://github.com/davidjimen2008-spec/is117-brand-studio/actions"
+            >GitHub Actions</a
+          >.
+        </p>
+        <p>
+          Browser history is saved in localStorage on GitHub Pages, not a shared
+          database. It persists within the same browser unless site data is
+          cleared. Local development separately supports a Node/SQLite demo
+          backend. No money is charged, no physical shirt is ordered and
+          fictional checkout names/emails are not stored.
+        </p>
+        <p>
+          <strong>Student's responsibility:</strong> manually check mobile fit,
+          all links, the hover, the shirt-only and zoom controls, demo checkout
+          and matching saved total after reload. Automated checks do not prove a
+          classmate's uncoached experience. Report any problem in issue #9.
+        </p>
+      </section>
+      <section class="ab-report-style-8">
+        <h2>6. Repository, setup and AI disclosure</h2>
+        <p>
+          <a href="https://github.com/davidjimen2008-spec/is117-brand-studio"
+            >GitHub repository</a
+          >
+          ·
+          <a
+            href="https://github.com/davidjimen2008-spec/is117-brand-studio/blob/main/PLAN.md"
+            >Project plan and user stories</a
+          >
+          · <a href="build-ab.html">Both versions and prior test report</a>
+        </p>
+        <p>
+          Local setup: <code>npm ci</code>, <code>npm start</code>, then open
+          <code>/store-a.html</code> or <code>/store-b.html</code>. Run
+          <code>npm run check</code> for formatting, lint, unit, integration and
+          browser tests.
+        </p>
+        <p>
+          The student selected the layout, reported the peer's requested changes
+          and tested the earlier checkout. AI assisted with code, page
+          documentation, follow-up fixes and automated tests. The reviewer retry
+          remains an outstanding human check. If reviewer confirmation is
+          delayed, document the request and contact Professor Williams.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <p>ABOVE THE MEAN / Review 4 · Classroom demo only</p>
+    </footer>
+  </body>
 </html>
