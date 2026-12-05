@@ -8,10 +8,10 @@
   grid-template-columns: 1.2fr 0.8fr;
   align-items: center;
   gap: 2rem;
-  background: #101827;
-  color: #fff;
+  background: #e7edf6;
+  color: #24354d;
   padding: clamp(1.5rem, 4vw, 3rem);
-  border-bottom: 8px solid #204ac8;
+  border-bottom: 4px solid #7894cf;
 }
 
 .improve-hero h1 {
@@ -22,7 +22,7 @@
 
 .improve-hero figure {
   margin: 0;
-  border: 1px solid #7283a7;
+  border: 1px solid #b8c8df;
   padding: 0.5rem;
 }
 
@@ -126,7 +126,7 @@
 }
 
 .improve-page a:not(.button):hover {
-  background: #101827;
+  background: #3458a5;
   transform: translateY(-2px);
 }
 
@@ -148,7 +148,7 @@ body:has(.improve-page) {
 }
 
 .improve-hero .eyebrow {
-  color: #b7caff;
+  color: #34558c;
 }
 
 .improve-hero .button {
