@@ -1497,6 +1497,7 @@ legend {
 }
 
 .site-header .bag-count {
+  color: var(--color-white);
   background: #204ac8;
   border-color: #fff;
 }
@@ -1579,9 +1580,6 @@ legend {
   height: 2.5rem;
 }
 
-.site-header .bag-count {
-  color: var(--color-white);
-}
 
 .hero-actions {
   display: flex;
