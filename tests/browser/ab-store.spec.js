@@ -4,6 +4,7 @@ test("Store A validates size and quantity, saves demo order and restores history
   page,
 }) => {
   await page.goto("/store-a.html");
+  await expect(page.locator("#clear-bag")).toHaveClass(/button-secondary/);
   await page.getByRole("button", { name: /Add to demo bag/ }).click();
   await expect(page.locator("#size-error")).toBeVisible();
   await expect(page.locator("#bag-count")).toHaveText("0");
@@ -44,6 +45,7 @@ test("Store B offers the same purchase and keeps history after reload", async ({
   page,
 }) => {
   await page.goto("/store-b.html");
+  await expect(page.locator("#clear-bag")).toHaveClass(/button-secondary/);
   await expect(page.locator("#editorial-title")).toBeVisible();
   await page.locator('input[name="size"][value="M"]').check();
   await page.locator("#quantity").fill("2");

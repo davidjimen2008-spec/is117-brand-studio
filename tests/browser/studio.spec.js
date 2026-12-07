@@ -17,6 +17,13 @@ test("positive: a shopper can choose sizes, add items, and empty the demo bag", 
   page,
 }) => {
   await page.goto("/");
+  await expect(page.locator("#clear-bag")).toHaveClass(/button-secondary/);
+  await expect(page.locator("#clear-bag")).toHaveClass(/button-compact/);
+  const checkoutButton = page.getByRole("button", {
+    name: "Place demo order (no charge)",
+  });
+  await expect(checkoutButton).toHaveClass(/button-primary/);
+  await expect(checkoutButton.locator('[aria-hidden="true"]')).toHaveText("↗");
   await page.locator('input[name="size"][value="M"]').check();
   await page
     .getByRole("button", { name: "Add to demo bag", exact: true })

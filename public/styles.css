@@ -768,6 +768,7 @@ legend {
   font-weight: 550;
   line-height: 1.4;
   text-decoration: none;
+  cursor: pointer;
   transition:
     background 150ms ease,
     color 150ms ease,
@@ -783,6 +784,24 @@ legend {
 .button:active {
   transform: translateY(0) scale(0.98);
   box-shadow: none;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+.button-compact {
+  min-height: 2.6rem;
+  gap: 0.65rem;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.75rem;
+}
+
+.checkout-button {
+  margin-top: 0.75rem;
 }
 
 .button > span[aria-hidden] {
@@ -882,20 +901,6 @@ legend {
   padding-block: 0.55rem;
   border-bottom: 1px solid var(--color-line);
   font-size: 0.78rem;
-}
-
-.text-button {
-  padding: 0.5rem 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-ink);
-  font-size: 0.8rem;
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
-}
-
-.text-button:disabled {
-  opacity: 0.5;
 }
 
 .bag-details .field-help {
