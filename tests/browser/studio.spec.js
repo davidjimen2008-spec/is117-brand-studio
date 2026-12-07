@@ -271,6 +271,7 @@ for (const route of [
     page,
   }) => {
     const failures = [];
+    await page.emulateMedia({ reducedMotion: "reduce" });
     page.on("pageerror", (error) => failures.push(error.message));
     page.on("response", (response) => {
       if (
