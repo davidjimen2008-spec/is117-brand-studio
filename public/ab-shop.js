@@ -16,6 +16,7 @@
   const checkoutMessage = document.querySelector("#checkout-message");
   const historyList = document.querySelector("#order-history-list");
   const historyStatus = document.querySelector("#history-status");
+  const motion = window.atmMotion;
   const sizes = ["S", "M", "L", "XL"];
   const unitPrice = 28;
   const storageKey = "above-the-mean-review3-demo-orders-v1";
@@ -75,17 +76,23 @@
       historyList.append(row);
     }
   }
-  function drawBag() {
+  function drawBag({ animateChange = false } = {}) {
     bagItems.replaceChildren();
     bagCount.textContent = bag ? String(bag.quantity) : "0";
     clearBag.disabled = !bag;
     bagTotal.textContent = money(bag ? bag.total : 0);
+    checkoutForm.classList.toggle("has-order", Boolean(bag));
     if (bag) {
       const row = document.createElement("li");
       row.textContent =
         "White T-shirt · Size " + bag.size + " · Quantity " + bag.quantity;
       bagItems.append(row);
       bagStatus.textContent = "Demo bag ready. No payment or shipment.";
+      if (animateChange) {
+        motion?.pulse(bagCount);
+        motion?.pulse(bagTotal);
+        motion?.confirm(row);
+      }
     } else {
       bagStatus.textContent =
         "Your demo bag is empty. Choose a size and quantity.";
@@ -93,7 +100,11 @@
   }
   function updatePreview() {
     const qty = validQuantity();
-    liveTotal.textContent = qty ? money(qty * unitPrice) : "—";
+    const nextTotal = qty ? money(qty * unitPrice) : "—";
+    if (liveTotal.textContent !== nextTotal) {
+      liveTotal.textContent = nextTotal;
+      motion?.pulse(liveTotal);
+    }
     quantityError.hidden = true;
     quantityInput.removeAttribute("aria-invalid");
   }
@@ -120,7 +131,8 @@
       return;
     }
     bag = { size: selected.value, quantity, total: quantity * unitPrice };
-    drawBag();
+    checkoutForm.classList.remove("is-confirmed");
+    drawBag({ animateChange: true });
     checkoutMessage.textContent =
       "Size, quantity and total ready. Fill in fake demo information and place the order.";
   });
@@ -181,9 +193,12 @@
         " · Total " +
         money(record.total) +
         " USD. Reload this page to find it in order history. NO PAYMENT / NO SHIPMENT.";
+      checkoutForm.classList.add("is-confirmed");
+      motion?.confirm(checkoutMessage);
       bag = null;
       drawBag();
       drawHistory();
+      motion?.confirm(historyList.querySelector("li"));
     } catch (error) {
       checkoutMessage.textContent =
         "Order not saved: " +
