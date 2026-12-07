@@ -155,11 +155,15 @@ test("the homepage leads with a detailed solo tee and animates its entrance", as
   );
   await expect(page.locator(".tee-art img")).toHaveAttribute(
     "src",
-    "./assets/white-shirt-cutout.png",
+    "./assets/stock-tee-worn-pexels-17858295.jpg",
   );
   await expect(
-    page.getByRole("link", { name: "Open full-size tee photo ↗" }),
-  ).toHaveAttribute("href", "assets/white-shirt-cutout.png");
+    page.getByRole("link", { name: "Open full-size styling photo ↗" }),
+  ).toHaveAttribute("href", "assets/stock-tee-worn-pexels-17858295.jpg");
+  await expect(page.locator(".shirt-art")).toHaveAttribute(
+    "src",
+    "assets/white-shirt-cutout.png",
+  );
 });
 
 test("scroll reveals and the progress bar work on each storefront", async ({
