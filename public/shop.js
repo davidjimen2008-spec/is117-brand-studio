@@ -94,7 +94,12 @@
   checkoutTitle.textContent = "Simulated checkout — no payment or shipment";
   const checkoutButton = document.createElement("button");
   checkoutButton.type = "button";
+  checkoutButton.className = "button button-primary checkout-button";
   checkoutButton.textContent = "Place demo order (no charge)";
+  const checkoutArrow = document.createElement("span");
+  checkoutArrow.setAttribute("aria-hidden", "true");
+  checkoutArrow.textContent = "↗";
+  checkoutButton.append(checkoutArrow);
   const checkoutStatus = document.createElement("p");
   checkoutStatus.setAttribute("role", "status");
   checkout.append(checkoutTitle, checkoutButton, checkoutStatus);
