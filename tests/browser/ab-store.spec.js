@@ -164,6 +164,13 @@ test("the homepage leads with a detailed solo tee and animates its entrance", as
     "src",
     "assets/white-shirt-cutout.png",
   );
+  const photoLayout = await page.locator(".tee-art").evaluate((frame) => ({
+    frameWidth: frame.getBoundingClientRect().width,
+    imageWidth: frame.querySelector("img").getBoundingClientRect().width,
+    columnWidth: frame.parentElement.getBoundingClientRect().width / 2,
+  }));
+  expect(photoLayout.frameWidth).toBeLessThan(photoLayout.columnWidth * 0.75);
+  expect(photoLayout.imageWidth).toBeCloseTo(photoLayout.frameWidth, 0);
 });
 
 test("scroll reveals and the progress bar work on each storefront", async ({
