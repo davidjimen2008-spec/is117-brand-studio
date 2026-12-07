@@ -6,13 +6,17 @@
   const plus = document.querySelector("#gallery-plus");
   const level = document.querySelector("#gallery-level");
   const wearerImage = frame.querySelector(".wearer-image");
+  const renderingLabel = frame.querySelector(
+    ".product-illustration > .micro-label",
+  );
   let zoom = 1;
-  let shirtOnly = false;
+  let shirtOnly = true;
   function draw() {
-    frame.classList.toggle("ab-shirt-only", shirtOnly);
+    frame.classList.toggle("shirt-only", shirtOnly);
     model.setAttribute("aria-pressed", String(!shirtOnly));
     shirt.setAttribute("aria-pressed", String(shirtOnly));
     wearerImage.setAttribute("aria-hidden", String(shirtOnly));
+    renderingLabel.hidden = shirtOnly;
     wearerImage.style.transform = "scale(" + (shirtOnly ? 1 : zoom) + ")";
     frame.querySelector(".product-illustration img").style.transform =
       "scale(" + (shirtOnly ? zoom : 1) + ")";

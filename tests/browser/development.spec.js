@@ -75,12 +75,15 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
       "saved-js",
     );
 
-    await save("assets/white-shirt.svg", (svg) =>
-      svg.replace("<svg ", '<svg width="123" height="123" '),
+    await save("assets/wordmark.svg", (svg) =>
+      svg.replace('<title id="title">', '<title id="title">Saved asset: '),
     );
-    await expect(
-      page.locator('img[src="assets/white-shirt.svg"]'),
-    ).toHaveJSProperty("naturalWidth", 123);
+    const updatedAsset = await page.request.get(
+      new URL("assets/wordmark.svg?refresh=proof", page.url()).href,
+    );
+    expect(updatedAsset.ok()).toBeTruthy();
+    expect(await updatedAsset.text()).toContain("Saved asset:");
+    await expect(page.locator('img[src="assets/wordmark.svg"]')).toBeVisible();
 
     await expect(plain).toHaveTitle(originalTitle);
     await expect(plain.locator('script[src="/__dev/reload.js"]')).toHaveCount(

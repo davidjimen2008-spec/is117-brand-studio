@@ -51,38 +51,34 @@
         aria-labelledby="product-title"
       >
         <div class="product-visual">
-          <div class="product-image-frame">
+          <div class="product-image-frame shirt-only">
             <div class="visual-label">
               <span>001 / EVERYWO/MAN'S ATM</span>
-              <span>Styling reference</span>
+              <span>Standalone tee photo</span>
             </div>
-            <img
-              class="wearer-image"
-              src="assets/stock-tee-worn-pexels-17858295.jpg"
-              alt="Stock photo of a person wearing a plain white T-shirt and jeans; it is not the demo product."
-              width="500"
-              height="750"
-              fetchpriority="high"
-            />
             <aside class="product-illustration">
-              <span class="micro-label">Demo tee illustration</span>
-              <img
-                src="assets/white-shirt.svg"
-                alt="Illustration of the plain white demo T-shirt"
-                width="800"
-                height="880"
-              />
+              <span class="micro-label" hidden>
+                Blank crewneck / front view
+              </span>
+              <div class="shirt-render">
+                <span class="shirt-ground-shadow" aria-hidden="true"></span>
+                <div class="shirt-float">
+                  <img
+                    class="shirt-art"
+                    src="assets/white-shirt-cutout.png"
+                    alt="Photo of a plain white short-sleeved crewneck T-shirt, front view."
+                    width="980"
+                    height="1140"
+                    fetchpriority="high"
+                  />
+                </div>
+              </div>
             </aside>
           </div>
           <div class="image-caption">
             <span
-              >Stock styling photo—not the demo product or an endorsement.</span
-            >
-            <a
-              href="https://www.pexels.com/photo/standing-man-in-jeans-and-white-t-shirt-17858295/"
-              target="_blank"
-              rel="noreferrer"
-              >Photo: Estefania Milazzo / Pexels</a
+              >Photo reference only; no material or fit claims are
+              supplied.</span
             >
           </div>
         </div>
@@ -193,10 +189,10 @@
       >
         <div class="tee-art">
           <img
-            src="./assets/white-shirt.svg"
-            alt="Illustration of the white demo tee"
-            width="800"
-            height="880"
+            src="./assets/white-shirt-cutout.png"
+            alt="Photo of a plain white short-sleeved crewneck T-shirt."
+            width="980"
+            height="1140"
             loading="lazy"
           />
         </div>
@@ -208,10 +204,12 @@
             everyday style your own.
           </p>
           <p class="field-help">
-            Illustration only. No fabric or fit claims are supplied.
+            Photo reference only. No material or fit claims are supplied.
           </p>
-          <a class="button button-secondary" href="assets/white-shirt.svg"
-            >Open full-size illustration ↗</a
+          <a
+            class="button button-secondary"
+            href="assets/white-shirt-cutout.png"
+            >Open full-size tee photo ↗</a
           >
           <a class="button button-primary" href="#product-form"
             >Choose a size ↗</a
