@@ -27,12 +27,16 @@ test("Store A validates size and quantity, saves demo order and restores history
     .locator("#order-history-list li")
     .first()
     .textContent();
+  expect(entry).toContain("Reference ");
   expect(entry).toContain("Size M");
   expect(entry).toContain("Quantity 2");
-  expect(entry).toContain("$56.00");
+  expect(entry).toContain("Total $56.00 USD");
   await page.reload();
   await expect(page.locator("#order-history-list li").first()).toHaveText(
     entry,
+  );
+  await expect(page.locator("#order-history-list li").first()).toContainText(
+    "$56.00",
   );
 });
 
@@ -87,6 +91,10 @@ test("peer-requested gallery controls work in both versions", async ({
     );
     await page.locator("#gallery-shirt").click();
     await expect(frame).toHaveClass(/ab-shirt-only/);
+    await expect(frame.locator(".wearer-image")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
     await expect(page.locator("#gallery-shirt")).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -101,5 +109,33 @@ test("peer-requested gallery controls work in both versions", async ({
     await expect(page.locator("#gallery-level")).toHaveText("100%");
     await page.locator("#gallery-model").click();
     await expect(frame).not.toHaveClass(/ab-shirt-only/);
+    await expect(frame.locator(".wearer-image")).toHaveAttribute(
+      "aria-hidden",
+      "false",
+    );
+  }
+});
+
+test("scroll reveals and the progress bar work on each storefront", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [route, revealSelector] of [
+    ["/", "#demo-bag .bag-details"],
+    ["/store-a.html", "#order-history"],
+    ["/store-b.html", "#order-history"],
+  ]) {
+    await page.goto(route);
+    await expect(page.locator(".scroll-progress-fill")).toBeAttached();
+    const reveal = page.locator(revealSelector);
+    await reveal.scrollIntoViewIfNeeded();
+    await expect(reveal).toHaveClass(/is-visible/);
+    await expect
+      .poll(() =>
+        page
+          .locator(".scroll-progress-fill")
+          .evaluate((element) => element.style.transform),
+      )
+      .not.toBe("scaleX(0)");
   }
 });

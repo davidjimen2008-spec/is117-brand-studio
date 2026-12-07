@@ -9,6 +9,7 @@
   const bagStatus = document.querySelector("#bag-status");
   const bagItems = document.querySelector("#bag-items");
   const clearBag = document.querySelector("#clear-bag");
+  const motion = window.atmMotion;
   const sizes = ["S", "M", "L", "XL"];
   const bag = [];
   const demoUnitPrice = 28;
@@ -46,7 +47,7 @@
     }
   };
 
-  const renderBag = () => {
+  const renderBag = ({ animateChange = false } = {}) => {
     bagCount.textContent = String(bag.length);
     clearBag.disabled = bag.length === 0;
     bagItems.replaceChildren();
@@ -56,7 +57,9 @@
       const item = document.createElement("li");
       item.textContent = `White T-shirt · Size ${size} · Quantity ${quantity}`;
       bagItems.append(item);
+      if (animateChange) motion?.confirm(item);
     });
+    if (animateChange) motion?.pulse(bagCount);
   };
 
   form.addEventListener("submit", (event) => {
@@ -73,7 +76,7 @@
 
     sizeError.hidden = true;
     bag.push(selected.value);
-    renderBag();
+    renderBag({ animateChange: true });
     const itemWord = bag.length === 1 ? "item" : "items";
     bagStatus.textContent = `Added a white T-shirt in size ${selected.value}. Your demo bag has ${bag.length} ${itemWord}.`;
   });
@@ -146,6 +149,7 @@
       checkoutStatus.textContent = browserSaved
         ? `Demo order ${order.id} saved in this browser. Size ${order.size}, quantity ${order.quantity}, fictional total ${formatDemoTotal(order.quantity)} USD. Reload this page to retrieve the same confirmation and total. No payment or shipment.`
         : `Demo order ${order.id} created with fictional total ${formatDemoTotal(order.quantity)} USD, but this browser blocked local storage. Reload cannot retrieve it. No payment or shipment.`;
+      motion?.confirm(checkoutStatus);
       if (!isPages) {
         const confirmation = document.createElement("a");
         confirmation.href = `/api/demo-orders/${encodeURIComponent(order.id)}`;

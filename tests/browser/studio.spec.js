@@ -75,6 +75,28 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await expect(page.locator("#bag-count")).toHaveText("1");
 });
 
+test("scroll reveals respect reduced-motion preference", async ({ page }) => {
+  await page.goto("/");
+  const headline = page.locator("#product-title");
+  await expect
+    .poll(() => headline.evaluate((element) => element.dataset.motionReveal))
+    .toBe("");
+  await headline.scrollIntoViewIfNeeded();
+  await expect(headline).toHaveClass(/is-visible/);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect
+    .poll(() =>
+      headline.evaluate((element) => getComputedStyle(element).opacity),
+    )
+    .toBe("1");
+  await expect
+    .poll(() =>
+      headline.evaluate((element) => getComputedStyle(element).transform),
+    )
+    .toBe("none");
+});
+
 test("the on-body stock image is clearly separate from the demo tee", async ({
   page,
 }) => {

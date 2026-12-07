@@ -40,6 +40,17 @@
   padding: 0.55rem 0.8rem;
   color: var(--color-ink);
   border-radius: 0;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.ab-quantity input:focus,
+.ab-checkout input:focus {
+  border-color: var(--color-accent);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgb(29 78 216 / 14%);
 }
 
 .ab-live-total,
@@ -48,14 +59,37 @@
   font-size: 1.05rem;
 }
 
+.ab-live-total strong,
+.ab-bag-total strong {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
 .ab-order-panel {
   min-width: 0;
+  transition: background-color 260ms ease;
+}
+
+.ab-order-panel.has-order {
+  background-color: rgb(29 78 216 / 3%);
 }
 
 .ab-checkout {
   padding: 1.5rem 0;
   border-top: 1px solid var(--color-line);
   margin-top: 1.2rem;
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease;
+}
+
+.ab-checkout.has-order {
+  border-color: var(--color-accent);
+  background-color: rgb(29 78 216 / 4%);
+}
+
+.ab-checkout.is-confirmed {
+  background-color: rgb(29 78 216 / 8%);
 }
 
 .ab-checkout h3 {
@@ -70,6 +104,16 @@
   margin-top: 1rem;
   overflow-wrap: anywhere;
   font-weight: 650;
+  opacity: 0;
+  transform: translateY(0.35rem);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+#checkout-message:not(:empty) {
+  opacity: 1;
+  transform: none;
 }
 
 .ab-history {
@@ -175,6 +219,31 @@
   border: 1px solid currentcolor;
   background: white;
   cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.ab-gallery-controls button:focus-visible {
+  outline: 3px solid #163b86;
+  outline-offset: 3px;
+}
+
+.ab-gallery-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ab-gallery-controls button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 0.3rem 0.7rem rgb(17 24 39 / 14%);
+}
+
+.ab-gallery-controls button:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: none;
 }
 
 .ab-gallery-controls button[aria-pressed="true"] {
@@ -187,15 +256,30 @@
 }
 
 .product-image-frame .wearer-image {
-  transition: scale 220ms ease;
+  transition:
+    scale 360ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    opacity 260ms ease,
+    transform 260ms ease;
 }
 
 .product-image-frame:hover .wearer-image {
-  scale: 1.035;
+  scale: 1.045;
 }
 
 .product-image-frame.ab-shirt-only .wearer-image {
-  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.product-image-frame .product-illustration {
+  transform-origin: right bottom;
+  transition:
+    inset 360ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    width 360ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    height 360ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    transform 360ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    opacity 240ms ease,
+    box-shadow 240ms ease;
 }
 
 .product-image-frame.ab-shirt-only .product-illustration {
@@ -207,6 +291,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
+  box-shadow: 0 1rem 2rem rgb(17 24 39 / 18%);
 }
 
 .product-image-frame.ab-shirt-only .product-illustration img {
@@ -223,17 +308,6 @@
   .product-image-frame:hover .wearer-image {
     scale: 1;
   }
-}
-
-/* Review 4: gallery controls remain readable and keyboard accessible. */
-.ab-gallery-controls button:focus-visible {
-  outline: 3px solid #163b86;
-  outline-offset: 3px;
-}
-
-.ab-gallery-controls button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .ab-gallery-controls #gallery-level {
