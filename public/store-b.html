@@ -69,10 +69,10 @@
         aria-labelledby="product-title"
       >
         <div class="product-visual">
-          <div class="product-image-frame">
+          <div class="product-image-frame shirt-only">
             <div class="visual-label">
               <span>001 / EVERYWO/MAN'S ATM</span>
-              <span>Styling reference</span>
+              <span>Standalone tee photo / styling reference</span>
             </div>
             <img
               class="wearer-image"
@@ -80,16 +80,25 @@
               alt="Stock photo of a person wearing a plain white T-shirt and jeans; it is not the demo product."
               width="500"
               height="750"
-              fetchpriority="high"
+              aria-hidden="true"
+              loading="lazy"
             />
             <aside class="product-illustration">
-              <span class="micro-label">Demo tee illustration</span>
-              <img
-                src="assets/white-shirt.svg"
-                alt="Illustration of the plain white demo T-shirt"
-                width="800"
-                height="880"
-              />
+              <span class="micro-label" hidden>
+                Blank crewneck / front view
+              </span>
+              <div class="shirt-render">
+                <span class="shirt-ground-shadow" aria-hidden="true"></span>
+                <div class="shirt-float">
+                  <img
+                    class="shirt-art"
+                    src="assets/white-shirt-cutout.png"
+                    alt="Photo of a plain white short-sleeved crewneck T-shirt, front view."
+                    width="980"
+                    height="1140"
+                  />
+                </div>
+              </div>
             </aside>
           </div>
           <div
@@ -97,9 +106,9 @@
             role="group"
             aria-label="Product image controls"
           >
-            <button type="button" id="gallery-model" aria-pressed="true">
+            <button type="button" id="gallery-model" aria-pressed="false">
               Model view</button
-            ><button type="button" id="gallery-shirt" aria-pressed="false">
+            ><button type="button" id="gallery-shirt" aria-pressed="true">
               Shirt only</button
             ><button type="button" id="gallery-minus" aria-label="Zoom out">
               −</button
@@ -109,7 +118,12 @@
           </div>
           <div class="image-caption">
             <span
-              >Stock styling photo—not the demo product or an endorsement.</span
+              >The standalone shirt photo is a visual reference only; product
+              material and fit are unspecified.</span
+            >
+            <span
+              >Model view is a stock styling reference—not the demo product or
+              an endorsement.</span
             >
             <a
               href="https://www.pexels.com/photo/standing-man-in-jeans-and-white-t-shirt-17858295/"

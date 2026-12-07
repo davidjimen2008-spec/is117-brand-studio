@@ -95,12 +95,18 @@ test("scroll reveals respect reduced-motion preference", async ({ page }) => {
       headline.evaluate((element) => getComputedStyle(element).transform),
     )
     .toBe("none");
+  await expect(page.locator(".shirt-float")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect(page.locator(".shirt-art")).toHaveCSS("animation-name", "none");
 });
 
 test("the on-body stock image is clearly separate from the demo tee", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/store-a.html");
+  await page.locator("#gallery-model").click();
   const wearerImage = page.locator(".wearer-image");
   await expect(wearerImage).toBeVisible();
   await expect(wearerImage).toHaveAttribute(
@@ -110,9 +116,9 @@ test("the on-body stock image is clearly separate from the demo tee", async ({
   expect(
     await wearerImage.evaluate((image) => image.naturalWidth > 0),
   ).toBeTruthy();
-  await expect(page.locator(".product-illustration img")).toHaveAttribute(
+  await expect(page.locator(".shirt-art")).toHaveAttribute(
     "alt",
-    "Illustration of the plain white demo T-shirt",
+    "Photo of a plain white short-sleeved crewneck T-shirt, front view.",
   );
   await expect(page.locator(".image-caption")).toContainText(
     "not the demo product or an endorsement",
