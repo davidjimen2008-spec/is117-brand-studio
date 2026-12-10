@@ -1,0 +1,589 @@
+/* ==========================================================================
+   Above the Mean redesign layer
+   Design only: condensed display type, hard-edged components, the
+   "mean line" motif, and the bell-curve product figure. No behavior here.
+   ========================================================================== */
+
+body {
+  font-family: var(--font-body);
+}
+
+h1,
+h2 {
+  font-stretch: 62%;
+  font-weight: 850;
+  letter-spacing: -0.01em;
+  word-spacing: 0.12em;
+}
+
+h1 {
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+h2 {
+  line-height: 0.98;
+}
+
+h3 {
+  font-stretch: 85%;
+  font-weight: 750;
+  letter-spacing: -0.005em;
+}
+
+/* Data ticker above every header. */
+.data-ticker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 2rem;
+  padding: 0.55rem 1.5rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.data-ticker .ticker-signal {
+  color: var(--color-signal);
+}
+
+/* Header and navigation. */
+.site-header {
+  border-bottom: 3px solid var(--color-ink);
+}
+
+.site-header .nav-link {
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.site-header .nav-link::after {
+  height: 3px;
+  background: var(--color-signal);
+}
+
+.site-header .nav-link:hover {
+  color: var(--color-accent);
+}
+
+/* Coursework pages read as a quieter "Lab" group inside the same nav. */
+.site-header
+  .nav-link:is(
+    [href="store-a.html"],
+    [href="store-b.html"],
+    [href="build-ab.html"],
+    [href="improve.html"],
+    [href="explorations.html"],
+    [href="studio.html"]
+  ) {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-header
+  .nav-link:is(
+    [href="store-a.html"],
+    [href="store-b.html"],
+    [href="build-ab.html"],
+    [href="improve.html"],
+    [href="explorations.html"],
+    [href="studio.html"]
+  )[aria-current="page"] {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.site-header .nav-link[href="store-a.html"] {
+  margin-left: clamp(0.25rem, 1vw, 1rem);
+  padding-left: clamp(0.75rem, 1.5vw, 1.4rem);
+  border-left: 2px solid var(--color-ink);
+}
+
+.site-header .nav-link[href="store-a.html"]::before {
+  display: inline;
+  color: var(--color-ink);
+  content: "Lab /" / "";
+  font-weight: 700;
+  mask-image: none;
+}
+
+.site-header .bag-link {
+  min-height: 44px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-hard);
+  font-weight: 650;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.site-header .bag-link:hover {
+  border-color: var(--color-ink);
+  background: var(--color-paper);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+.site-header .bag-count {
+  border: 0;
+  border-radius: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+}
+
+.site-header a:focus-visible {
+  outline: 3px solid var(--color-ink);
+}
+
+.scroll-progress {
+  background: rgb(17 17 17 / 10%);
+}
+
+.scroll-progress-fill {
+  background: var(--color-signal);
+}
+
+/* Buttons: square, inked, with a hard shadow that presses in. */
+.button {
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-hard);
+  transition:
+    background 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease,
+    transform 120ms ease;
+}
+
+.button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+.button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+
+.button:disabled {
+  box-shadow: none;
+  transform: none;
+}
+
+.button-primary,
+.storefront .button-primary {
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+
+.button-primary:hover,
+.storefront .button-primary:hover {
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+
+.button-secondary {
+  background: var(--color-paper);
+}
+
+.button-secondary:hover {
+  background: var(--color-paper);
+}
+
+/* Product panel. */
+.storefront {
+  background-image:
+    linear-gradient(rgb(17 17 17 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(17 17 17 / 4%) 1px, transparent 1px);
+}
+
+.product-information,
+.storefront .product-information {
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 8px 8px 0 var(--color-ink);
+}
+
+.product-information::before,
+.storefront .product-information::before {
+  display: none;
+}
+
+.product-information h1,
+.storefront .product-information h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 6.2rem);
+  font-style: normal;
+  font-weight: 900;
+  overflow-wrap: normal;
+}
+
+.status-dot {
+  border-radius: 0;
+  background: var(--color-signal);
+  outline: 2px solid var(--color-ink);
+}
+
+.product-intro {
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+.identity-note {
+  border-top: 3px solid var(--color-ink);
+  border-left: 0;
+  padding: 0.7rem 0 0;
+  font-family: var(--font-accent);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.style-tip-card {
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper);
+}
+
+.style-tip-card summary {
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.style-tip-card span {
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+}
+
+.style-tip-card ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0 0.85rem 0.85rem;
+  counter-reset: sigma;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.style-tip-card li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.style-tip-card li::before {
+  flex: 0 0 auto;
+  padding: 0.1rem 0.4rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  content: "+" counter(sigma) "σ";
+  counter-increment: sigma;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-stretch: 75%;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.price-row {
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.product-facts div {
+  border-top-color: var(--color-ink);
+}
+
+/* Bell-curve product figure. */
+.product-image-frame {
+  border: 2px solid var(--color-ink);
+  background: var(--color-soft);
+}
+
+.product-image-frame.shirt-only .shirt-render {
+  align-content: start;
+  aspect-ratio: auto;
+  padding-block: 3.75rem 0;
+  background: var(--color-soft);
+}
+
+.product-image-frame.shirt-only .shirt-float {
+  width: min(62%, 24rem);
+  height: min(58%, 30rem);
+}
+
+.product-image-frame.shirt-only .shirt-ground-shadow {
+  bottom: 33%;
+}
+
+.bell-curve {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 1.6rem;
+  left: 0;
+  width: 100%;
+  height: calc(36% - 1.6rem);
+  max-width: none;
+}
+
+.bell-curve .curve-tail {
+  fill: var(--color-signal);
+}
+
+.bell-curve .curve-line,
+.bell-curve .curve-axis,
+.bell-curve .curve-mean,
+.bell-curve .curve-sigma {
+  fill: none;
+  stroke: var(--color-ink);
+  vector-effect: non-scaling-stroke;
+}
+
+.bell-curve .curve-line {
+  stroke-width: 2.5;
+}
+
+.bell-curve .curve-axis {
+  stroke-width: 2;
+}
+
+.bell-curve .curve-mean {
+  stroke-dasharray: 5 5;
+  stroke-width: 1.5;
+}
+
+.bell-curve .curve-sigma {
+  stroke-width: 1.5;
+}
+
+.curve-labels {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.curve-labels > span {
+  position: absolute;
+  bottom: 0.55rem;
+}
+
+.curve-label-mean {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.curve-label-sigma {
+  left: 63.3%;
+  transform: translateX(-50%);
+  font-weight: 700;
+}
+
+.curve-label-low {
+  left: 0.8rem;
+}
+
+.curve-label-high {
+  right: 0.8rem;
+}
+
+.curve-labels > .curve-marker {
+  bottom: calc(1.6rem + 0.585 * (36% - 1.6rem));
+  left: 63.3%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transform: translate(-0.55rem, 50%);
+}
+
+.curve-marker::before {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: 0 0 auto;
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-signal);
+  content: "";
+}
+
+.curve-marker span {
+  padding: 0.3rem 0.55rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  white-space: nowrap;
+}
+
+.visual-label {
+  z-index: 3;
+}
+
+.image-caption {
+  border-top: 0;
+}
+
+/* The mean line. */
+.mean-line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: -2rem 3.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.mean-line-rule {
+  height: 3px;
+  flex: 1 1 auto;
+  background: var(--color-ink);
+}
+
+.mean-line-note {
+  color: var(--color-muted);
+}
+
+/* A closer look: black band. */
+.tee-details {
+  border: 0;
+  color: var(--color-paper);
+}
+
+.tee-details .eyebrow {
+  color: var(--color-signal);
+}
+
+.tee-details .field-help {
+  color: #cfc9bc;
+}
+
+.tee-details a:not(.button) {
+  color: var(--color-paper);
+}
+
+.tee-details .button {
+  border-color: var(--color-paper);
+  box-shadow: 4px 4px 0 var(--color-paper);
+}
+
+.tee-details .button:hover {
+  box-shadow: 6px 6px 0 var(--color-paper);
+}
+
+.tee-details .button-secondary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.tee-art {
+  outline: 2px solid var(--color-paper);
+}
+
+.tee-art img {
+  filter: grayscale(1) contrast(1.05);
+}
+
+.tee-story h2 {
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  font-stretch: 100%;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* Bag and footer. */
+.bag-section {
+  border-top: 3px solid var(--color-ink);
+}
+
+.bag-items li {
+  border-bottom-color: var(--color-ink);
+}
+
+.site-footer {
+  position: relative;
+  margin-top: 2rem;
+  border-top: 3px solid var(--color-ink);
+  font-size: 0.72rem;
+}
+
+.site-footer::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding-right: 0.75rem;
+  background: var(--color-paper);
+  content: "μ" / "";
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: translateY(-55%);
+}
+
+/* Size tiles. */
+.size-option span {
+  min-height: 3.5rem;
+  border: 2px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.size-option input:checked + span {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+  transform: none;
+  box-shadow: inset 0 -6px 0 var(--color-signal);
+}
+
+@media (width <= 760px) {
+  .data-ticker {
+    gap: 0.2rem 1rem;
+    padding-inline: 1rem;
+    font-size: 0.6rem;
+  }
+
+  .site-header .nav-link[href="store-a.html"] {
+    margin-left: 0.25rem;
+  }
+
+  .mean-line {
+    margin-block: -1rem 2.5rem;
+  }
+
+  .mean-line-note {
+    display: none;
+  }
+
+  .curve-label-low,
+  .curve-label-high,
+  .curve-label-long {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:hover,
+  .button:active,
+  .site-header .bag-link:hover {
+    transform: none;
+  }
+}

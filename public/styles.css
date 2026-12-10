@@ -1,19 +1,60 @@
-/* Shared brand tokens used by the storefront, style guide, and hero studies. */
+/* Self-hosted brand fonts (SIL Open Font License; see assets/fonts). */
+@font-face {
+  font-family: Archivo;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("assets/fonts/archivo-latin-wdth-normal.woff2")
+    format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("assets/fonts/instrument-serif-latin-400-normal.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("assets/fonts/instrument-serif-latin-400-italic.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("assets/fonts/jetbrains-mono-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+/* Shared brand tokens used by the storefront, style guide, and hero studies.
+   "Above the mean": warm paper, black ink, and a safety-orange signal. */
 :root {
-  --color-paper: #f7f6f1;
-  --color-ink: #111827;
-  --color-muted: #4b5563;
-  --color-line: #b7bfcc;
-  --color-accent: #1d4ed8;
-  --color-soft: #e4e7ed;
+  --color-paper: #f2efe8;
+  --color-ink: #111;
+  --color-muted: #57534b;
+  --color-line: #8a8276;
+  --color-accent: #9a3412;
+  --color-accent-dark: #7c2d12;
+  --color-signal: #ff5a1f;
+  --color-soft: #e9e5db;
   --color-white: #fff;
   --color-danger: #992e28;
-  --font-body:
-    system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
-  --font-display:
-    system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
-  --font-accent: georgia, "Times New Roman", serif;
-  --font-mono: ui-monospace, sfmono-regular, consolas, monospace;
+  --font-body: archivo, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: archivo, "Arial Narrow", system-ui, sans-serif;
+  --font-accent: "Instrument Serif", georgia, "Times New Roman", serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, sfmono-regular, consolas, monospace;
+  --shadow-hard: 4px 4px 0 var(--color-ink);
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -53,8 +94,8 @@ body::before {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgb(29 78 216 / 9%) 0,
-    rgb(29 78 216 / 3%) 38%,
+    rgb(255 90 31 / 9%) 0,
+    rgb(255 90 31 / 3%) 38%,
     transparent 70%
   );
   content: "";
@@ -67,7 +108,7 @@ body::before {
   z-index: 1000;
   inset: 0 0 auto;
   height: 3px;
-  background: rgb(29 78 216 / 12%);
+  background: rgb(17 17 17 / 12%);
   pointer-events: none;
 }
 
@@ -241,7 +282,7 @@ p + p {
   gap: clamp(1rem, 2vw, 2rem);
   flex-wrap: wrap;
   padding-block: 1rem;
-  border-bottom: 2px solid #204ac8;
+  border-bottom: 2px solid #111;
 }
 
 .brand-link {
@@ -354,7 +395,7 @@ p + p {
   padding: 0.45rem;
   border: 1px solid var(--color-line);
   background: var(--color-paper);
-  box-shadow: 0 0.5rem 1.5rem rgb(17 24 39 / 14%);
+  box-shadow: 0 0.5rem 1.5rem rgb(17 17 17 / 14%);
   transform-origin: right bottom;
   transition:
     inset 360ms cubic-bezier(0.2, 0.75, 0.25, 1),
@@ -375,7 +416,7 @@ p + p {
       rgb(255 255 255 / 92%),
       transparent 58%
     ),
-    linear-gradient(145deg, #f1f2ed, #e5e8e0);
+    linear-gradient(145deg, #f5f2ec, #e6e1d6);
 }
 
 .shirt-ground-shadow {
@@ -386,7 +427,7 @@ p + p {
   width: 44%;
   height: 4%;
   border-radius: 50%;
-  background: rgb(72 80 68 / 27%);
+  background: rgb(17 17 17 / 22%);
   filter: blur(0.6rem);
   transform: scaleX(0.92);
 }
@@ -408,7 +449,7 @@ p + p {
   height: 100%;
   object-fit: contain;
   scale: 1;
-  filter: drop-shadow(0 1rem 0.9rem rgb(37 45 38 / 18%));
+  filter: drop-shadow(0 1rem 0.9rem rgb(17 17 17 / 16%));
   transition:
     scale 420ms cubic-bezier(0.2, 0.75, 0.25, 1),
     translate 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
@@ -440,7 +481,7 @@ p + p {
       rgb(255 255 255 / 92%),
       transparent 58%
     ),
-    linear-gradient(145deg, #f0f1ec, #e5e8e0);
+    linear-gradient(145deg, #f5f2ec, #e6e1d6);
 }
 
 .product-image-frame.shirt-only .shirt-float {
@@ -733,7 +774,7 @@ legend {
   border-color: var(--color-accent);
   color: var(--color-white);
   transform: scale(1.035);
-  box-shadow: 0 0.3rem 0.8rem rgb(29 78 216 / 22%);
+  box-shadow: 0 0.3rem 0.8rem rgb(17 17 17 / 22%);
 }
 
 .size-option input:hover + span {
@@ -778,7 +819,7 @@ legend {
 
 .button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0.45rem 1rem rgb(17 24 39 / 14%);
+  box-shadow: 0 0.45rem 1rem rgb(17 17 17 / 14%);
 }
 
 .button:active {
@@ -1802,8 +1843,8 @@ legend {
 /* Storefront editorial refinement: retain the original brand tokens. */
 .storefront {
   background-image:
-    linear-gradient(rgb(29 78 216 / 3%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(29 78 216 / 3%) 1px, transparent 1px);
+    linear-gradient(rgb(17 17 17 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(17 17 17 / 3%) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -1814,7 +1855,7 @@ legend {
 .storefront .product-information {
   max-width: none;
   padding: clamp(1rem, 2vw, 2rem);
-  box-shadow: 8px 8px 0 #dce5fa;
+  box-shadow: 8px 8px 0 #111;
 }
 
 .storefront .product-information h1 {
@@ -1875,7 +1916,7 @@ legend {
   padding: clamp(1.25rem, 4vw, 3rem);
   margin-bottom: 3rem;
   border-top: 2px solid var(--color-accent);
-  background: #eaf0fc;
+  background: var(--color-ink);
 }
 
 .tee-art {
@@ -1902,7 +1943,7 @@ legend {
 }
 
 .storefront .button-primary:hover {
-  background: #173fae;
+  background: #111;
 }
 
 @media (width <= 760px) {

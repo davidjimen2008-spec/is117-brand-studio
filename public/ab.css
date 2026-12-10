@@ -50,7 +50,7 @@
 .ab-checkout input:focus {
   border-color: var(--color-accent);
   background-color: #fff;
-  box-shadow: 0 0 0 3px rgb(29 78 216 / 14%);
+  box-shadow: 0 0 0 3px rgb(17 17 17 / 14%);
 }
 
 .ab-live-total,
@@ -71,7 +71,7 @@
 }
 
 .ab-order-panel.has-order {
-  background-color: rgb(29 78 216 / 3%);
+  background-color: rgb(17 17 17 / 3%);
 }
 
 .ab-checkout {
@@ -85,11 +85,11 @@
 
 .ab-checkout.has-order {
   border-color: var(--color-accent);
-  background-color: rgb(29 78 216 / 4%);
+  background-color: rgb(17 17 17 / 4%);
 }
 
 .ab-checkout.is-confirmed {
-  background-color: rgb(29 78 216 / 8%);
+  background-color: rgb(17 17 17 / 8%);
 }
 
 .ab-checkout h3 {
@@ -140,7 +140,7 @@
 
 .ab-editorial {
   margin-top: 2rem;
-  background: #163b86;
+  background: #7c2d12;
   color: white;
   padding: clamp(2rem, 5vw, 5rem);
   min-height: 360px;
@@ -163,7 +163,7 @@
 
 .ab-editorial .button {
   background: white;
-  color: #163b86;
+  color: #7c2d12;
 }
 
 @media (width <= 700px) {
@@ -227,7 +227,7 @@
 }
 
 .ab-gallery-controls button:focus-visible {
-  outline: 3px solid #163b86;
+  outline: 3px solid #7c2d12;
   outline-offset: 3px;
 }
 
@@ -238,7 +238,7 @@
 
 .ab-gallery-controls button:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 0.3rem 0.7rem rgb(17 24 39 / 14%);
+  box-shadow: 0 0.3rem 0.7rem rgb(17 17 17 / 14%);
 }
 
 .ab-gallery-controls button:active:not(:disabled) {
@@ -247,7 +247,7 @@
 }
 
 .ab-gallery-controls button[aria-pressed="true"] {
-  background: #163b86;
+  background: #7c2d12;
   color: white;
 }
 

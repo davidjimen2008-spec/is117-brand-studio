@@ -201,8 +201,8 @@ test("the live guide shares storefront tokens and presents the draft identity", 
     };
   });
   expect(storefront).toEqual({
-    accent: "#1d4ed8",
-    paper: "#f7f6f1",
+    accent: "#9a3412",
+    paper: "#f2efe8",
     headline: "EVERYWO/MAN'S ATM",
     promise:
       "Everyday streetwear with a step-up point of view, without the hard sell.",

@@ -8,10 +8,10 @@
   grid-template-columns: 1.2fr 0.8fr;
   align-items: center;
   gap: 2rem;
-  background: #e7edf6;
-  color: #24354d;
+  background: #e9e5db;
+  color: #2b2924;
   padding: clamp(1.5rem, 4vw, 3rem);
-  border-bottom: 4px solid #7894cf;
+  border-bottom: 4px solid #111;
 }
 
 .improve-hero h1 {
@@ -22,7 +22,7 @@
 
 .improve-hero figure {
   margin: 0;
-  border: 1px solid #b8c8df;
+  border: 1px solid #cfc9bc;
   padding: 0.5rem;
 }
 
@@ -40,7 +40,7 @@
 .improve-section {
   margin-top: 3rem;
   padding-top: 2rem;
-  border-top: 3px solid #204ac8;
+  border-top: 3px solid #111;
 }
 
 .improve-section h2 {
@@ -71,7 +71,7 @@
   padding: 1.25rem;
   min-width: 0;
   background: #fff;
-  box-shadow: 4px 4px 0 rgb(32 74 200 / 12%);
+  box-shadow: 4px 4px 0 rgb(17 17 17 / 12%);
 }
 
 .improve-card h3,
@@ -97,7 +97,7 @@
 
 .improve-steps strong {
   font-size: 2rem;
-  color: #163b86;
+  color: #7c2d12;
 }
 
 .improve-page p {
@@ -105,7 +105,7 @@
 }
 
 .improve-page a:focus-visible {
-  outline: 3px solid #204ac8;
+  outline: 3px solid #111;
   outline-offset: 4px;
 }
 
@@ -113,8 +113,8 @@
   display: inline-block;
   padding: 0.65rem 0.9rem;
   margin: 0.25rem 0.15rem;
-  border: 1px solid #204ac8;
-  background: #204ac8;
+  border: 1px solid #111;
+  background: #111;
   color: #fff;
   font-size: 0.85rem;
   font-weight: 700;
@@ -126,7 +126,7 @@
 }
 
 .improve-page a:not(.button):hover {
-  background: #3458a5;
+  background: #7c2d12;
   transform: translateY(-2px);
 }
 
@@ -140,34 +140,34 @@
 }
 
 body:has(.improve-page) {
-  background-color: #f4f3ee;
+  background-color: #f2efe8;
   background-image:
-    linear-gradient(90deg, rgb(32 74 200 / 5%) 1px, transparent 1px),
-    linear-gradient(rgb(32 74 200 / 5%) 1px, transparent 1px);
+    linear-gradient(90deg, rgb(17 17 17 / 5%) 1px, transparent 1px),
+    linear-gradient(rgb(17 17 17 / 5%) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 .improve-hero .eyebrow {
-  color: #34558c;
+  color: #57534b;
 }
 
 .improve-hero .button {
-  background: #204ac8;
+  background: #111;
   color: #fff;
-  border-color: #204ac8;
+  border-color: #111;
 }
 
 .improve-section > .eyebrow {
-  color: #204ac8;
+  color: #111;
   font-weight: 800;
 }
 
 .improve-grid .improve-card:first-child {
-  border-top: 4px solid #204ac8;
+  border-top: 4px solid #111;
 }
 
 .improve-steps article {
-  border-left: 4px solid #204ac8;
+  border-left: 4px solid #111;
 }
 
 @media (prefers-reduced-motion: reduce) {

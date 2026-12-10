@@ -217,8 +217,8 @@
     linear-gradient(
       90deg,
       transparent 49.7%,
-      #d9deea 49.7%,
-      #d9deea 50%,
+      #ddd7cb 49.7%,
+      #ddd7cb 50%,
       transparent 50%
     ),
     var(--study-paper);

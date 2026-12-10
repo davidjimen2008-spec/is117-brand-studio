@@ -10,11 +10,18 @@
     <title>ABOVE THE MEAN — Everyday streetwear</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="brand.css" />
     <script src="motion.js" defer></script>
     <script src="shop.js" defer></script>
   </head>
   <body class="storefront">
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="data-ticker" aria-hidden="true">
+      <span>N = 1 TEE</span>
+      <span>μ = THE BASICS</span>
+      <span class="ticker-signal">YOU = +1σ</span>
+      <span>DEMO STORE · NO REAL ORDERS</span>
+    </div>
     <header class="site-header wrap">
       <a
         class="brand-link"
@@ -61,6 +68,31 @@
                 Blank crewneck / front view
               </span>
               <div class="shirt-render">
+                <svg
+                  class="bell-curve"
+                  viewBox="0 0 640 300"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    class="curve-tail"
+                    d="M405,124.4 L408,129.6 L416,143.2 L424,156.5 L432,169.3 L440,181.4 L448,192.8 L456,203.3 L464,212.9 L472,221.5 L480,229.2 L488,236.0 L496,241.9 L504,247.0 L512,251.3 L520,254.9 L528,258.0 L536,260.5 L544,262.5 L552,264.2 L560,265.5 L568,266.6 L576,267.4 L584,268.1 L592,268.6 L600,268.9 L608,269.2 L616,269.4 L624,269.6 L632,269.7 L640,269.8 L640,270 L405,270 Z"
+                  />
+                  <path
+                    class="curve-line"
+                    d="M0,269.8 L8,269.7 L16,269.6 L24,269.4 L32,269.2 L40,268.9 L48,268.6 L56,268.1 L64,267.4 L72,266.6 L80,265.5 L88,264.2 L96,262.5 L104,260.5 L112,258.0 L120,254.9 L128,251.3 L136,247.0 L144,241.9 L152,236.0 L160,229.2 L168,221.5 L176,212.9 L184,203.3 L192,192.8 L200,181.4 L208,169.3 L216,156.5 L224,143.2 L232,129.6 L240,115.9 L248,102.3 L256,89.2 L264,76.8 L272,65.4 L280,55.2 L288,46.4 L296,39.4 L304,34.2 L312,31.1 L320,30.0 L328,31.1 L336,34.2 L344,39.4 L352,46.4 L360,55.2 L368,65.4 L376,76.8 L384,89.2 L392,102.3 L400,115.9 L408,129.6 L416,143.2 L424,156.5 L432,169.3 L440,181.4 L448,192.8 L456,203.3 L464,212.9 L472,221.5 L480,229.2 L488,236.0 L496,241.9 L504,247.0 L512,251.3 L520,254.9 L528,258.0 L536,260.5 L544,262.5 L552,264.2 L560,265.5 L568,266.6 L576,267.4 L584,268.1 L592,268.6 L600,268.9 L608,269.2 L616,269.4 L624,269.6 L632,269.7 L640,269.8"
+                  />
+                  <line class="curve-axis" x1="0" y1="270" x2="640" y2="270" />
+                  <line class="curve-mean" x1="320" y1="30" x2="320" y2="270" />
+                  <line
+                    class="curve-sigma"
+                    x1="405"
+                    y1="124.4"
+                    x2="405"
+                    y2="270"
+                  />
+                </svg>
                 <span class="shirt-ground-shadow" aria-hidden="true"></span>
                 <div class="shirt-float">
                   <img
@@ -74,6 +106,15 @@
                 </div>
               </div>
             </aside>
+            <div class="curve-labels" aria-hidden="true">
+              <span class="curve-label-low">PLAIN</span>
+              <span class="curve-label-mean"
+                >μ<span class="curve-label-long"> · AVERAGE</span></span
+              >
+              <span class="curve-label-sigma">+1σ</span>
+              <span class="curve-label-high">RARE</span>
+              <span class="curve-marker"><span>YOU ARE HERE</span></span>
+            </div>
           </div>
           <div class="image-caption">
             <span
@@ -181,6 +222,13 @@
           </dl>
         </div>
       </section>
+      <div class="mean-line wrap" aria-hidden="true">
+        <span>μ</span>
+        <span class="mean-line-rule"></span>
+        <span class="mean-line-note"
+          >EVERYTHING BELOW THIS LINE IS AVERAGE</span
+        >
+      </div>
 
       <section
         id="tee-details"

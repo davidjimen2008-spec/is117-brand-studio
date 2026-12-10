@@ -10,6 +10,7 @@
     <title>Live style guide — ABOVE THE MEAN</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="brand.css" />
     <script src="motion.js" defer></script>
     <script src="styleguide.js" defer></script>
   </head>
@@ -19,6 +20,12 @@
       <span><strong>ABOVE THE MEAN</strong> / Streetwear concept 001</span>
       <a href="index.html">Shop the tee <span aria-hidden="true">↗</span></a>
     </aside>
+    <div class="data-ticker" aria-hidden="true">
+      <span>N = 1 TEE</span>
+      <span>μ = THE BASICS</span>
+      <span class="ticker-signal">YOU = +1σ</span>
+      <span>DEMO STORE · NO REAL ORDERS</span>
+    </div>
     <header class="site-header wrap">
       <a
         class="brand-link"
@@ -200,10 +207,10 @@
             </div>
           </div>
           <p class="guide-note">
-            The monochrome SVG uses the same mark and wordmark without the blue
-            tile. The actual header uses the blue version. Check legibility and
-            contrast at both sizes; no trademark clearance is claimed. The
-            shared source is
+            The monochrome SVG uses the same mark and wordmark without the
+            orange tile. The actual header uses the orange version. Check
+            legibility and contrast at both sizes; no trademark clearance is
+            claimed. The shared source is
             <code>assets/wordmark.svg</code>.
           </p>
         </div>
@@ -218,8 +225,8 @@
           <span class="section-number">02 / Color</span>
           <h2 id="palette-title">Color has<br />a job to do.</h2>
           <p>
-            Blue and neutral roles. Swatches and values come from the same
-            shared tokens used by the storefront.
+            Ink, paper, and one orange signal. Swatches and values come from the
+            same shared tokens used by the storefront.
           </p>
         </div>
         <div class="guide-content">
@@ -247,9 +254,18 @@
                 class="color-swatch"
                 style="--swatch-color: var(--color-accent)"
               ></div>
-              <h3>Signal blue</h3>
+              <h3>Burnt orange</h3>
               <code data-color-token="--color-accent">CSS token</code>
-              <p>Primary action and emphasis</p>
+              <p>Links, emphasis, and accent text on paper</p>
+            </article>
+            <article class="palette-card">
+              <div
+                class="color-swatch"
+                style="--swatch-color: var(--color-signal)"
+              ></div>
+              <h3>Signal orange</h3>
+              <code data-color-token="--color-signal">CSS token</code>
+              <p>Primary buttons and highlights, always with ink text</p>
             </article>
             <article class="palette-card">
               <div
